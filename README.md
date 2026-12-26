@@ -95,12 +95,15 @@ data sources, attribution, usage limits and current limitations.
 ~~~text
 MAKE-IT-TO-3D/
 ├── src/make_it_to_3d/         # Generic product/core implementation
-│   ├── cli.py                 # Location research and project orchestration
-│   └── blender_builder.py     # Generic Blender blockout and export engine
+│   ├── research.py            # Public evidence collection and blueprint creation
+│   ├── cli.py                 # User command and pipeline orchestration
+│   ├── blender_builder.py     # Generic Blender blockout and export engine
+│   └── __main__.py            # python -m make_it_to_3d support
 ├── scripts/                   # Thin command-line compatibility launchers
 ├── docs/                      # Product vision, architecture and usage guides
 ├── templates/                 # Reusable place brief and input templates
 ├── tests/                     # Tests for the generic core
+├── .github/workflows/         # Automated core test workflow
 ├── examples/
 │   ├── README.md              # How examples relate to the core product
 │   └── cit-chennai/           # One worked example, not the main application
