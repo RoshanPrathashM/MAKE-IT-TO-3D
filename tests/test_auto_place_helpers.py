@@ -46,5 +46,23 @@ class InferenceTests(unittest.TestCase):
         self.assertEqual(module.infer_road_width({"width": "8 m", "highway": "residential"})[0], 8.0)
         self.assertEqual(module.infer_road_width({"highway": "residential"})[0], 5.5)
 
+    def test_normalize_osm_extracts_buildings_roads_and_relation_parts(self):
+        sample = {"elements": [
+            {"type": "way", "id": 10, "tags": {"building": "yes", "height": "9 m"},
+             "geometry": [{"lat": 13.0, "lon": 80.0}, {"lat": 13.0, "lon": 80.001},
+                          {"lat": 13.001, "lon": 80.001}, {"lat": 13.0, "lon": 80.0}]},
+            {"type": "way", "id": 20, "tags": {"highway": "residential"},
+             "geometry": [{"lat": 13.0, "lon": 80.0}, {"lat": 13.0, "lon": 80.001}]},
+            {"type": "relation", "id": 30, "tags": {"building": "industrial", "building:levels": "2"},
+             "members": [{"type": "way", "role": "outer",
+                          "geometry": [{"lat": 13.002, "lon": 80.0}, {"lat": 13.002, "lon": 80.001},
+                                       {"lat": 13.003, "lon": 80.001}, {"lat": 13.002, "lon": 80.0}]}]},
+        ]}
+        buildings, roads = module.normalize_osm(sample, 13.0, 80.0)
+        self.assertEqual(len(buildings), 2)
+        self.assertEqual(len(roads), 1)
+        self.assertEqual(buildings[0]["height_m"], 9.0)
+        self.assertTrue(str(buildings[1]["osm_id"]).startswith("30-outer"))
+
 if __name__ == "__main__":
     unittest.main()
