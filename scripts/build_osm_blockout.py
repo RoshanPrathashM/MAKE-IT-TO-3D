@@ -132,21 +132,29 @@ def create_roads(roads, road_mat):
         points = road.get("path_xy_m", [])
         if len(points) < 2:
             continue
-        curve = bpy.data.curves.new(f"RoadCurve_{road.get('osm_id', made)}", "CURVE")
-        curve.dimensions = "3D"
-        curve.resolution_u = 1
-        curve.bevel_depth = max(0.5, float(road.get("width_m", 4.0)) / 2.0)
-        curve.bevel_resolution = 1
-        spline = curve.splines.new("POLY")
-        spline.points.add(len(points) - 1)
-        for point, xy in zip(spline.points, points):
-            point.co = (float(xy[0]), float(xy[1]), 0.035, 1.0)
-        obj = bpy.data.objects.new(f"Road_{road.get('osm_id', made)}_{road.get('highway', 'road')}", curve)
-        move_to(obj, "Roads")
-        obj.data.materials.append(road_mat)
-        obj["data_source"] = "OpenStreetMap"
-        obj["width_m"] = float(road.get("width_m", 4.0))
-        made += 1
+        half_width = max(0.75, float(road.get("width_m", 4.0)) / 2.0)
+        vertices, faces = [], []
+        for a, b in zip(points, points[1:]):
+            ax, ay = float(a[0]), float(a[1])
+            bx, by = float(b[0]), float(b[1])
+            dx, dy = bx - ax, by - ay
+            length = math.hypot(dx, dy)
+            if length < 0.05:
+                continue
+            nx, ny = (-dy / length) * half_width, (dx / length) * half_width
+            base = len(vertices)
+            vertices.extend([
+                (ax + nx, ay + ny, 0.025), (bx + nx, by + ny, 0.025),
+                (bx - nx, by - ny, 0.025), (ax - nx, ay - ny, 0.025),
+            ])
+            faces.append((base, base + 1, base + 2, base + 3))
+        obj = make_mesh(f"Road_{road.get('osm_id', made)}_{road.get('highway', 'road')}",
+                        vertices, faces, road_mat, "Roads")
+        if obj:
+            obj["data_source"] = "OpenStreetMap"
+            obj["width_m"] = float(road.get("width_m", 4.0))
+            obj["width_source"] = str(road.get("width_source", "estimate"))
+            made += 1
     return made
 
 def setup_scene(blueprint, output_dir):
@@ -173,6 +181,9 @@ def setup_scene(blueprint, output_dir):
         window_count += windows
 
     scene = bpy.context.scene
+    scene["source_attribution"] = str(blueprint.get("osm_attribution", "© OpenStreetMap contributors"))
+    scene["coordinate_system"] = str(blueprint.get("coordinate_system", ""))
+    scene["project_name"] = str(blueprint.get("project_name", "place_3d"))
     engines = [item.identifier for item in scene.render.bl_rna.properties["engine"].enum_items]
     scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
     scene.render.resolution_x, scene.render.resolution_y = 1440, 900
