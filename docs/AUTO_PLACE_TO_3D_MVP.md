@@ -11,47 +11,44 @@ building, landmark, campus, or small neighbourhood without editing the CIT files
 3. Overpass retrieves OpenStreetMap building footprints and road centerlines in a
    configurable radius.
 4. The tool converts geographic coordinates to a local metre-based coordinate
-   system and creates \`blueprint.json\`.
+   system and creates a machine-readable building/road blueprint.
 5. A research manifest records source URLs, image search candidates, licenses,
    height/width inference, and user-provided reference files.
-6. Blender extrudes building footprints, adds approximate facade glazing and road
-   ribbons, then exports an editable \`.blend\` and portable \`.glb\`.
+6. Blender extrudes building footprints, adds approximate facade glazing and flat
+   road ribbons, then exports an editable Blender project and portable GLB.
 
 ## Quick start
 
 Python 3.10+ is required. The research stage uses only the Python standard library.
 Blender 4.2+ is required for 3D export.
 
-\`\`\`bash
+~~~bash
 # Research a location and collect map geometry
 python scripts/auto_place_to_3d.py "Chennai Institute of Technology, Kundrathur, Chennai, India" --radius 350
 
 # Add local references supplied by the user
-python scripts/auto_place_to_3d.py "Parthasarathy Auditorium, Chennai Institute of Technology, Chennai, India" \\
-  --radius 120 --reference ./my_photos/front_view.jpg --reference ./my_sketch.png
+python scripts/auto_place_to_3d.py "Parthasarathy Auditorium, Chennai Institute of Technology, Chennai, India" --radius 120 --reference ./my_photos/front_view.jpg --reference ./my_sketch.png
 
-# Research and build the .blend/.glb in one command (when Blender is on PATH)
-python scripts/auto_place_to_3d.py "Chennai Institute of Technology, Kundrathur, Chennai, India" \\
-  --radius 350 --build
+# Research and build the Blender and GLB files in one command (when Blender is on PATH)
+python scripts/auto_place_to_3d.py "Chennai Institute of Technology, Kundrathur, Chennai, India" --radius 350 --build
 
-# Or specify Blender explicitly on Windows
-python scripts/auto_place_to_3d.py "My Building, Chennai, India" --build \\
-  --blender "C:\\\\Program Files\\\\Blender Foundation\\\\Blender 4.5\\\\blender.exe"
-\`\`\`
+# Or specify the path to your blender executable
+python scripts/auto_place_to_3d.py "My Building, Chennai, India" --build --blender PATH_TO_BLENDER_EXECUTABLE
+~~~
 
-Optional contact information can be supplied as \`MAKEIT3D_CONTACT\` so public
-geocoding services receive a descriptive User-Agent. \`BLENDER_EXECUTABLE\` can be
-set instead of passing \`--blender\`.
+Optional contact information can be supplied as the MAKEIT3D_CONTACT environment
+variable so public geocoding services receive a descriptive User-Agent.
+BLENDER_EXECUTABLE can be set instead of passing the --blender argument.
 
 ## Project outputs
 
-- \`blueprint.json\`: normalized local-metre building and road geometry.
-- \`research_manifest.json\`: source provenance, public image candidates, image
+- blueprint.json: normalized local-metre building and road geometry.
+- research_manifest.json: source provenance, public image candidates, image
   license metadata, and user-provided reference files.
-- \`references/\`: copies of user-supplied reference files.
-- \`*_blockout.blend\`: editable Blender scene.
-- \`*_blockout.glb\`: portable glTF binary export.
-- \`build_report.json\`: object counts and an explicit accuracy warning.
+- references/: copies of user-supplied reference files.
+- *_blockout.blend: editable Blender scene.
+- *_blockout.glb: portable glTF binary export.
+- build_report.json: object counts and an explicit accuracy warning.
 
 ## Data and attribution
 
