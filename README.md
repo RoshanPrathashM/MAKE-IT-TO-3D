@@ -63,7 +63,7 @@ py -m pip install -e .
 Research a place:
 
 ~~~bash
-make-it-to-3d "Chennai Institute of Technology, Kundrathur, Chennai, India" --radius 350
+make-it-to-3d "My Building, Kundrathur, Chennai, India" --radius 350
 ~~~
 
 Add your own references:
@@ -84,7 +84,7 @@ make-it-to-3d "My Building, Chennai, India" --radius 150 --build
 You can also run without installing the package:
 
 ~~~bash
-py scripts/auto_place_to_3d.py "My Building, Chennai, India" --radius 150 --build
+py -m make_it_to_3d "My Building, Chennai, India" --radius 150 --build
 ~~~
 
 See [the MVP usage guide](docs/AUTO_PLACE_TO_3D_MVP.md) for the detailed commands,
