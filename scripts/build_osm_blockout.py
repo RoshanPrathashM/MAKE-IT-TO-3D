@@ -81,6 +81,7 @@ def create_building(building, facade, roof, glass):
         obj["height_m"] = height
         obj["levels"] = floors
         obj["height_source"] = str(building.get("height_source", "unknown"))
+        obj["height_confidence"] = str(building.get("height_confidence", "unknown"))
         obj["data_source"] = "OpenStreetMap"
 
     # Facade glazing is procedurally estimated; it is not extracted from photos.
