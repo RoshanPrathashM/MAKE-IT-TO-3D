@@ -216,6 +216,45 @@ def _feature_points(element: dict[str, Any], origin_lat: float, origin_lon: floa
         points.pop()
     return points
 
+def _join_outer_rings(members: list[dict[str, Any]]) -> list[list[dict[str, float]]]:
+    """Join ordered OSM outer-member way segments into closed polygon rings."""
+    remaining: list[list[dict[str, float]]] = []
+    for member in members:
+        geometry = member.get("geometry") or []
+        if len(geometry) >= 2:
+            remaining.append([{"lat": float(p["lat"]), "lon": float(p["lon"])}
+                              for p in geometry if "lat" in p and "lon" in p])
+    rings: list[list[dict[str, float]]] = []
+    tolerance = 1e-7
+
+    def same(a: dict[str, float], b: dict[str, float]) -> bool:
+        return math.hypot(a["lat"] - b["lat"], a["lon"] - b["lon"]) <= tolerance
+
+    while remaining:
+        ring = remaining.pop(0)
+        while len(ring) >= 3 and not same(ring[0], ring[-1]):
+            endpoint = ring[-1]
+            match_index = None
+            reverse_match = False
+            for index, segment in enumerate(remaining):
+                if same(endpoint, segment[0]):
+                    match_index = index
+                    break
+                if same(endpoint, segment[-1]):
+                    match_index = index
+                    reverse_match = True
+                    break
+            if match_index is None:
+                break
+            segment = remaining.pop(match_index)
+            if reverse_match:
+                segment.reverse()
+            ring.extend(segment[1:])
+        if len(ring) >= 4 and same(ring[0], ring[-1]):
+            rings.append(ring)
+    return rings
+
+
 def normalize_osm(data: dict[str, Any], origin_lat: float,
                   origin_lon: float) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     buildings: list[dict[str, Any]] = []
@@ -241,6 +280,8 @@ def normalize_osm(data: dict[str, Any], origin_lat: float,
             "osm_id": osm_id, "name": tags.get("name") or tags.get("official_name"),
             "building_type": tags.get("building", "yes"), "levels": floors,
             "height_m": round(height, 2), "height_source": height_source,
+            "height_confidence": ("high" if height_source == "osm_height" else
+                                  "medium" if height_source == "osm_levels_estimated_height" else "low"),
             "footprint_xy_m": points, "tags": tags,
         })
 
@@ -250,11 +291,10 @@ def normalize_osm(data: dict[str, Any], origin_lat: float,
         if "building" in tags and element_type == "way":
             add_building(element, tags, element.get("geometry", []))
         elif "building" in tags and element_type == "relation":
-            outer_index = 0
-            for member in element.get("members", []):
-                if member.get("role") == "outer" and member.get("geometry"):
-                    outer_index += 1
-                    add_building(element, tags, member["geometry"], outer_index)
+            outer_members = [member for member in element.get("members", [])
+                             if member.get("role") == "outer"]
+            for outer_index, ring in enumerate(_join_outer_rings(outer_members), start=1):
+                add_building(element, tags, ring, outer_index)
         elif "highway" in tags and element_type == "way":
             points = _feature_points(element, origin_lat, origin_lon)
             if len(points) < 2:
