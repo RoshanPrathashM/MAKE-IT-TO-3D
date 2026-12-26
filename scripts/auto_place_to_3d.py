@@ -123,7 +123,7 @@ def infer_road_width(tags: dict[str, Any]) -> tuple[float, str]:
 
 def fetch_overpass(south: float, west: float, north: float, east: float) -> dict[str, Any]:
     bbox = f"{south:.7f},{west:.7f},{north:.7f},{east:.7f}"
-    query = f'[out:json][timeout:60];(way["building"]({bbox});way["highway"]({bbox}););out tags geom;'
+    query = f'[out:json][timeout:60];(way["building"]({bbox});relation["building"]({bbox});way["highway"]({bbox}););out tags geom;'
     body = urlencode({"data": query}).encode("utf-8")
     errors: list[str] = []
     for endpoint in OVERPASS_ENDPOINTS:
@@ -177,22 +177,45 @@ def normalize_osm(data: dict[str, Any], origin_lat: float,
                   origin_lon: float) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     buildings: list[dict[str, Any]] = []
     roads: list[dict[str, Any]] = []
+
+    def add_building(element: dict[str, Any], tags: dict[str, Any],
+                     geometry: list[dict[str, Any]], part_index: int = 0) -> None:
+        points: list[list[float]] = []
+        for item in geometry:
+            if "lat" not in item or "lon" not in item:
+                continue
+            x, y = local_xy(float(item["lat"]), float(item["lon"]), origin_lat, origin_lon)
+            points.append([round(x, 3), round(y, 3)])
+        if len(points) > 1 and points[0] == points[-1]:
+            points.pop()
+        if len(points) < 3:
+            return
+        height, floors, height_source = infer_building_height(tags)
+        osm_id = element.get("id")
+        if part_index:
+            osm_id = f"{osm_id}-outer-{part_index}"
+        buildings.append({
+            "osm_id": osm_id, "name": tags.get("name") or tags.get("official_name"),
+            "building_type": tags.get("building", "yes"), "levels": floors,
+            "height_m": round(height, 2), "height_source": height_source,
+            "footprint_xy_m": points, "tags": tags,
+        })
+
     for element in data.get("elements", []):
-        if element.get("type") != "way":
-            continue
         tags = element.get("tags") or {}
-        points = _feature_points(element, origin_lat, origin_lon)
-        if len(points) < (3 if "building" in tags else 2):
-            continue
-        if "building" in tags:
-            height, floors, height_source = infer_building_height(tags)
-            buildings.append({
-                "osm_id": element.get("id"), "name": tags.get("name") or tags.get("official_name"),
-                "building_type": tags.get("building", "yes"), "levels": floors,
-                "height_m": round(height, 2), "height_source": height_source,
-                "footprint_xy_m": points, "tags": tags,
-            })
-        elif "highway" in tags:
+        element_type = element.get("type")
+        if "building" in tags and element_type == "way":
+            add_building(element, tags, element.get("geometry", []))
+        elif "building" in tags and element_type == "relation":
+            outer_index = 0
+            for member in element.get("members", []):
+                if member.get("role") == "outer" and member.get("geometry"):
+                    outer_index += 1
+                    add_building(element, tags, member["geometry"], outer_index)
+        elif "highway" in tags and element_type == "way":
+            points = _feature_points(element, origin_lat, origin_lon)
+            if len(points) < 2:
+                continue
             width, width_source = infer_road_width(tags)
             roads.append({
                 "osm_id": element.get("id"), "name": tags.get("name"),
@@ -235,6 +258,10 @@ def run_project(place_name: str, output_dir: Path, radius_m: float,
     candidates = search_place(place_name)
     if not candidates:
         raise RuntimeError(f"No place match found for: {place_name}")
+    if len(candidates) > 1:
+        print("      Possible place matches:")
+        for index, item in enumerate(candidates):
+            print(f"        [{index}] {item.get('display_name', item.get('name', 'Unknown'))}")
     if candidate_index < 0 or candidate_index >= len(candidates):
         raise ValueError(f"--candidate must be between 0 and {len(candidates)-1}")
     selected = candidates[candidate_index]
