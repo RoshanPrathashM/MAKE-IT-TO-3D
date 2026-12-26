@@ -6,7 +6,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
-from make_it_to_3d import cli as module
+from make_it_to_3d import research as module
 
 class CoordinateTests(unittest.TestCase):
     def test_origin_maps_to_zero(self):
