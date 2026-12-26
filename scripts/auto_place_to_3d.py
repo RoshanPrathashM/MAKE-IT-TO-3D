@@ -6,7 +6,7 @@ footprints, and roads. It also discovers (but does not automatically download)
 relevant Wikimedia Commons image references with their license metadata.
 """
 from __future__ import annotations
-import argparse, json, math, os, re, shutil, subprocess, sys, time
+import argparse, hashlib, json, math, os, re, shutil, subprocess, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -22,6 +22,37 @@ OVERPASS_ENDPOINTS = (
 )
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 DEFAULT_RADIUS_M = 300.0
+
+CACHE_DIR = Path.home() / ".cache" / "make-it-to-3d" / "api"
+
+def cached_json(cache_key: str, loader, ttl_seconds: int) -> Any:
+    """Cache small public API responses locally to avoid repeat requests."""
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha256(cache_key.encode("utf-8")).hexdigest()
+    cache_file = CACHE_DIR / f"{digest}.json"
+    if cache_file.is_file():
+        age = time.time() - cache_file.stat().st_mtime
+        if age < ttl_seconds:
+            try:
+                return json.loads(cache_file.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                pass
+    result = loader()
+    cache_file.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+    return result
+
+def _respect_nominatim_rate_limit() -> None:
+    """Keep this single-machine CLI at or below one live request per second."""
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = CACHE_DIR / "nominatim_last_request.txt"
+    try:
+        last = float(stamp.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        last = 0.0
+    remaining = 1.0 - (time.time() - last)
+    if remaining > 0:
+        time.sleep(remaining)
+    stamp.write_text(str(time.time()), encoding="utf-8")
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -55,10 +86,14 @@ def request_json_array(url: str, *, params: dict[str, Any], timeout: int = 30) -
     return parsed
 
 def search_place(place_name: str, limit: int = 5) -> list[dict[str, Any]]:
-    return request_json_array(NOMINATIM_URL, params={
+    params = {
         "q": place_name, "format": "jsonv2", "addressdetails": 1,
         "limit": max(1, min(limit, 5)),
-    })
+    }
+    def load():
+        _respect_nominatim_rate_limit()
+        return request_json_array(NOMINATIM_URL, params=params)
+    return cached_json("nominatim:" + urlencode(params), load, 30 * 24 * 60 * 60)
 
 def bounding_box(lat: float, lon: float, radius_m: float) -> tuple[float, float, float, float]:
     """Return south, west, north, east for an approximate metric-radius box."""
@@ -124,43 +159,51 @@ def infer_road_width(tags: dict[str, Any]) -> tuple[float, str]:
 def fetch_overpass(south: float, west: float, north: float, east: float) -> dict[str, Any]:
     bbox = f"{south:.7f},{west:.7f},{north:.7f},{east:.7f}"
     query = f'[out:json][timeout:60];(way["building"]({bbox});relation["building"]({bbox});way["highway"]({bbox}););out tags geom;'
-    body = urlencode({"data": query}).encode("utf-8")
-    errors: list[str] = []
-    for endpoint in OVERPASS_ENDPOINTS:
-        try:
-            return request_json(endpoint, data=body, timeout=90)
-        except (HTTPError, URLError, TimeoutError, ValueError) as exc:
-            errors.append(f"{endpoint}: {exc}")
-            time.sleep(1.0)
-    raise RuntimeError("All Overpass endpoints failed:\n" + "\n".join(errors))
+    def load():
+        body = urlencode({"data": query}).encode("utf-8")
+        errors: list[str] = []
+        for endpoint in OVERPASS_ENDPOINTS:
+            try:
+                return request_json(endpoint, data=body, timeout=90)
+            except HTTPError as exc:
+                if exc.code == 429:
+                    raise RuntimeError("Overpass rate limit reached (HTTP 429). Do not retry immediately; try again later or configure a managed/self-hosted data provider.") from exc
+                errors.append(f"{endpoint}: {exc}")
+            except (URLError, TimeoutError, ValueError) as exc:
+                errors.append(f"{endpoint}: {exc}")
+        raise RuntimeError("All Overpass endpoints failed:\n" + "\n".join(errors))
+    return cached_json("overpass:" + query, load, 7 * 24 * 60 * 60)
 
 def discover_commons_images(place_name: str, limit: int = 12) -> list[dict[str, Any]]:
     """Find image references and license metadata; do not download or rehost images."""
-    try:
-        payload = request_json(COMMONS_API, params={
-            "action": "query", "format": "json", "generator": "search",
-            "gsrsearch": f'filetype:bitmap "{place_name}"', "gsrnamespace": 6,
-            "gsrlimit": max(1, min(limit, 20)), "prop": "imageinfo",
-            "iiprop": "url|extmetadata", "iiurlwidth": 640,
-        }, timeout=30)
-    except Exception as exc:
-        return [{"discovery_error": str(exc), "query": place_name}]
-    pages = payload.get("query", {}).get("pages", {})
-    results: list[dict[str, Any]] = []
-    for page in pages.values():
-        info = (page.get("imageinfo") or [{}])[0]
-        meta = info.get("extmetadata") or {}
-        def meta_value(key: str) -> str | None:
-            value = meta.get(key, {}).get("value")
-            return re.sub(r"<[^>]+>", "", str(value)).strip() if value else None
-        results.append({
-            "title": page.get("title"), "file_page": page.get("canonicalurl"),
-            "image_url": info.get("url"), "thumbnail_url": info.get("thumburl"),
-            "license": meta_value("LicenseShortName"), "license_url": meta_value("LicenseUrl"),
-            "artist": meta_value("Artist"), "credit": meta_value("Credit"),
-            "attribution_required": True, "source": "Wikimedia Commons",
-        })
-    return results
+    params = {
+        "action": "query", "format": "json", "generator": "search",
+        "gsrsearch": f'filetype:bitmap "{place_name}"', "gsrnamespace": 6,
+        "gsrlimit": max(1, min(limit, 20)), "prop": "imageinfo",
+        "iiprop": "url|extmetadata", "iiurlwidth": 640,
+    }
+    def load():
+        try:
+            payload = request_json(COMMONS_API, params=params, timeout=30)
+        except Exception as exc:
+            return {"discovery_error": str(exc), "query": place_name}
+        pages = payload.get("query", {}).get("pages", {})
+        results: list[dict[str, Any]] = []
+        for page in pages.values():
+            info = (page.get("imageinfo") or [{}])[0]
+            meta = info.get("extmetadata") or {}
+            def meta_value(key: str) -> str | None:
+                value = meta.get(key, {}).get("value")
+                return re.sub(r"<[^>]+>", "", str(value)).strip() if value else None
+            results.append({
+                "title": page.get("title"), "file_page": page.get("canonicalurl"),
+                "image_url": info.get("url"), "thumbnail_url": info.get("thumburl"),
+                "license": meta_value("LicenseShortName"), "license_url": meta_value("LicenseUrl"),
+                "artist": meta_value("Artist"), "credit": meta_value("Credit"),
+                "attribution_required": True, "source": "Wikimedia Commons",
+            })
+        return results
+    return cached_json("commons:" + urlencode(params), load, 7 * 24 * 60 * 60)
 
 def _feature_points(element: dict[str, Any], origin_lat: float, origin_lon: float) -> list[list[float]]:
     points: list[list[float]] = []
