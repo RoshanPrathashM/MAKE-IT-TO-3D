@@ -54,15 +54,22 @@ class InferenceTests(unittest.TestCase):
             {"type": "way", "id": 20, "tags": {"highway": "residential"},
              "geometry": [{"lat": 13.0, "lon": 80.0}, {"lat": 13.0, "lon": 80.001}]},
             {"type": "relation", "id": 30, "tags": {"building": "industrial", "building:levels": "2"},
-             "members": [{"type": "way", "role": "outer",
-                          "geometry": [{"lat": 13.002, "lon": 80.0}, {"lat": 13.002, "lon": 80.001},
-                                       {"lat": 13.003, "lon": 80.001}, {"lat": 13.002, "lon": 80.0}]}]},
+             "members": [
+                 {"type": "way", "role": "outer",
+                  "geometry": [{"lat": 13.002, "lon": 80.0}, {"lat": 13.002, "lon": 80.001},
+                               {"lat": 13.003, "lon": 80.001}]},
+                 {"type": "way", "role": "outer",
+                  "geometry": [{"lat": 13.003, "lon": 80.001}, {"lat": 13.003, "lon": 80.0},
+                               {"lat": 13.002, "lon": 80.0}]},
+             ]},
         ]}
         buildings, roads = module.normalize_osm(sample, 13.0, 80.0)
         self.assertEqual(len(buildings), 2)
         self.assertEqual(len(roads), 1)
         self.assertEqual(buildings[0]["height_m"], 9.0)
         self.assertTrue(str(buildings[1]["osm_id"]).startswith("30-outer"))
+        self.assertEqual(len(buildings[1]["footprint_xy_m"]), 4)
+        self.assertEqual(buildings[1]["height_confidence"], "medium")
 
 if __name__ == "__main__":
     unittest.main()
