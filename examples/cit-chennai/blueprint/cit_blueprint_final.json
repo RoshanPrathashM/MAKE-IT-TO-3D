@@ -1,0 +1,3481 @@
+{
+  "project": "CIT Chennai 3D Campus Map \u2014 Stage 2 Blueprint Draft",
+  "generated_at_utc": "2026-12-25T15:33:42.882011+00:00",
+  "status": "locked_for_stage3_blender",
+  "anchor": {
+    "name": "Main Gate (SH 113 Entrance)",
+    "local_origin_m": [
+      0.0,
+      0.0
+    ],
+    "north_axis": "+Y",
+    "east_axis": "+X",
+    "pixel_on_esri_mosaic": [
+      882.0,
+      495.0
+    ],
+    "m_per_px_x": 0.5819,
+    "m_per_px_y": 0.5783,
+    "reference_latlon": {
+      "lat": 12.97141,
+      "lon": 80.04383
+    }
+  },
+  "apis_used": {
+    "esri_world_imagery": "OK (35/35 zoom-18 tiles stitched, no key required)",
+    "osm_overpass": "OK (55 elements saved)",
+    "google_maps_platform": "SKIPPED \u2014 GOOGLE_MAPS_API_KEY is blank in .env"
+  },
+  "inventory_summary": {
+    "website_infrastructure_images": 147,
+    "website_pages_crawled": 74,
+    "website_category_counts": {
+      "classrooms_and_seminars": 4,
+      "ict_blocks_1_2_3_above_old_mess": 0,
+      "laboratories_general": 18,
+      "laboratories_mechanical_separate": 13,
+      "centres_of_excellence": 32,
+      "hostels_boys_girls_international": 32,
+      "mess_old_and_new_foodcourt": 6,
+      "gym_and_sports": 13,
+      "health_center": 4,
+      "outer_campus_roads_temple_library_auditorium": 25
+    },
+    "social_2025_2026_clean_images": {
+      "youtube_frames_2025_2026": 1481,
+      "instagram_posts_2025_2026": 174,
+      "linkedin_and_web_2025_2026": 36
+    },
+    "user_input_images": 25,
+    "pdfs_parsed": 37,
+    "pdf_pages": 934,
+    "pdf_tables": 0,
+    "osm_elements": 55,
+    "esri_satellite_tiles": 35
+  },
+  "mandatory_rules_enforced": [
+    "Blocks 1-3 / ICT / TCS iON / CITIL / Daimler / Ruby / Design / ECM Labs stacked directly above Old Mess (MESS-OLD)",
+    "New Mess Hall & Gym (MESS-NEW) mapped separately in Zone B (3 floors)",
+    "Mechanical Labs (LAB-ADD, LAB-BAJA) and industrial CoEs (COE-KUKA, COE-FRN) kept completely separate from Old Mess",
+    "Standard_CIT_Classroom reusable interior flagged on ACA-C & ACA-ABCD",
+    "Takshashila festival stage sets excluded from CIT Ground"
+  ],
+  "structures": [
+    {
+      "id": "H-BHV",
+      "name": "Bhavani Hostel (Boys \u2014 4 Blocks)",
+      "zone_category": "hostel",
+      "zone_group": "zone1_west_hostels_and_labs",
+      "pixel_box_esri": [
+        482,
+        778,
+        518,
+        948
+      ],
+      "polygon_coords_m": [
+        [
+          -232.77,
+          -163.66
+        ],
+        [
+          -211.82,
+          -163.66
+        ],
+        [
+          -211.82,
+          -261.98
+        ],
+        [
+          -232.77,
+          -261.98
+        ],
+        [
+          -232.77,
+          -163.66
+        ]
+      ],
+      "center_m": [
+        -222.3,
+        -212.82
+      ],
+      "footprint_m": {
+        "width_x_m": 20.9,
+        "length_y_m": 98.3,
+        "area_sqm": 2054.5
+      },
+      "floors": 9,
+      "height_m": 27.9,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "cream/off-white",
+        "roof_type": "flat slab",
+        "features": "4 connected blocks, repetitive balcony/window grid"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Boys hostel, 4 blocks, 9 floors. Compound-separated from Amaravathi Hostel; gap entrance between CITBIF & KUKA.",
+      "pdf_references": [
+        {
+          "filename": "CIT_NIRF_overall_0e139eadcf.pdf",
+          "title": "CIT_NIRF_overall_0e139eadcf.pdf",
+          "pages": 16,
+          "status": "pdf_baseline"
+        },
+        {
+          "filename": "STRATEGIC_PLAN_2026_2030_1efd147901.pdf",
+          "title": "STRATEGIC_PLAN_2026_2030_1efd147901.pdf",
+          "pages": 4,
+          "status": "pdf_baseline"
+        },
+        {
+          "filename": "hostelrules_4e7c56cde2.pdf",
+          "title": "hostelrules_4e7c56cde2.pdf",
+          "pages": 1,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0001_02_hostel_3.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0002_01_hostel_building_2_1.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0003_03_hostel_5.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0004_04_smart_laundry_5.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.02.jpeg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.15.jpeg"
+      ],
+      "open_questions": [
+        "Confirm exact compound wall split line between Bhavani (4 blocks) and Amaravathi (2 blocks) on satellite."
+      ]
+    },
+    {
+      "id": "H-AMR",
+      "name": "Amaravathi Hostel (Girls \u2014 2 Blocks)",
+      "zone_category": "hostel",
+      "zone_group": "zone1_west_hostels_and_labs",
+      "pixel_box_esri": [
+        482,
+        954,
+        518,
+        1072
+      ],
+      "polygon_coords_m": [
+        [
+          -232.77,
+          -265.45
+        ],
+        [
+          -211.82,
+          -265.45
+        ],
+        [
+          -211.82,
+          -333.69
+        ],
+        [
+          -232.77,
+          -333.69
+        ],
+        [
+          -232.77,
+          -265.45
+        ]
+      ],
+      "center_m": [
+        -222.3,
+        -299.57
+      ],
+      "footprint_m": {
+        "width_x_m": 20.9,
+        "length_y_m": 68.2,
+        "area_sqm": 1425.4
+      },
+      "floors": 9,
+      "height_m": 27.9,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "cream/off-white",
+        "roof_type": "flat slab",
+        "features": "2 tall residential blocks, compound perimeter"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Girls hostel, 2 blocks, 9 floors. Gap entrance between Library and CITAR Block.",
+      "pdf_references": [
+        {
+          "filename": "CIT_NIRF_overall_0e139eadcf.pdf",
+          "title": "CIT_NIRF_overall_0e139eadcf.pdf",
+          "pages": 16,
+          "status": "pdf_baseline"
+        },
+        {
+          "filename": "hostelrules_4e7c56cde2.pdf",
+          "title": "hostelrules_4e7c56cde2.pdf",
+          "pages": 1,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0005_04_smart_laundry_4.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0006_04_smart_laundry_6.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0007_05_img_2359.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0008_05_solar_water_heater_5.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.02.jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "CAN-HST",
+      "name": "Small Hostel Canteen",
+      "zone_category": "mess_foodcourt",
+      "zone_group": "zone1_west_hostels_and_labs",
+      "pixel_box_esri": [
+        560,
+        662,
+        592,
+        692
+      ],
+      "polygon_coords_m": [
+        [
+          -187.38,
+          -96.58
+        ],
+        [
+          -168.76,
+          -96.58
+        ],
+        [
+          -168.76,
+          -113.93
+        ],
+        [
+          -187.38,
+          -113.93
+        ],
+        [
+          -187.38,
+          -96.58
+        ]
+      ],
+      "center_m": [
+        -178.07,
+        -105.25
+      ],
+      "footprint_m": {
+        "width_x_m": 18.6,
+        "length_y_m": 17.3,
+        "area_sqm": 321.8
+      },
+      "floors": 1,
+      "height_m": 3.5,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "South",
+      "exterior_style": {
+        "wall_color": "light grey/cream",
+        "roof_type": "sloped sheet",
+        "features": "small counter opening"
+      },
+      "interior_type": "custom",
+      "status": "newly_added",
+      "notes": "Small canteen opposite CITBIF & hostel generators for hostel students and late/missed meals.",
+      "pdf_references": [
+        {
+          "filename": "STRATEGIC_PLAN_2026_2030_1efd147901.pdf",
+          "title": "STRATEGIC_PLAN_2026_2030_1efd147901.pdf",
+          "pages": 4,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0001_students_having_meals_in.jpg",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0002_nss_volunteers_with_thei.jpg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "COE-BIF",
+      "name": "CITBIF (Business Incubation Forum)",
+      "zone_category": "coe",
+      "zone_group": "zone1_west_hostels_and_labs",
+      "pixel_box_esri": [
+        528,
+        700,
+        588,
+        778
+      ],
+      "polygon_coords_m": [
+        [
+          -206.0,
+          -118.56
+        ],
+        [
+          -171.09,
+          -118.56
+        ],
+        [
+          -171.09,
+          -163.66
+        ],
+        [
+          -206.0,
+          -163.66
+        ],
+        [
+          -206.0,
+          -118.56
+        ]
+      ],
+      "center_m": [
+        -188.55,
+        -141.11
+      ],
+      "footprint_m": {
+        "width_x_m": 34.9,
+        "length_y_m": 45.1,
+        "area_sqm": 1574.0
+      },
+      "floors": 3,
+      "height_m": 11.4,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "white/grey",
+        "roof_type": "flat slab",
+        "features": "modern facade, signage"
+      },
+      "interior_type": "custom",
+      "status": "conflict_old_pdf",
+      "notes": "Mislabeled as 'Cit college hostel' on Google Maps! Confirmed CITBIF by user sketch & /grill-me.",
+      "pdf_references": [
+        {
+          "filename": "CHENNAI_INSTITUTE_OF_TECHNOLOGY_INNOVATION_af2d7346d0.pdf",
+          "title": "CHENNAI_INSTITUTE_OF_TECHNOLOGY_INNOVATION_af2d7346d0.pdf",
+          "pages": 48,
+          "status": "pdf_baseline"
+        },
+        {
+          "filename": "STRATEGIC_PLAN_2026_2030_1efd147901.pdf",
+          "title": "STRATEGIC_PLAN_2026_2030_1efd147901.pdf",
+          "pages": 4,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/centres_of_excellence/web_centres_of_e_0001_centre_for_biomedical_en.jpg",
+        "01_website_infrastructure/centres_of_excellence/web_centres_of_e_0002_ciil_central_institute_o.png",
+        "01_website_infrastructure/centres_of_excellence/web_centres_of_e_0003_university_of_technology.png",
+        "01_website_infrastructure/centres_of_excellence/web_centres_of_e_0004_dr_k_anand_team_leader.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.27.jpeg"
+      ],
+      "open_questions": [
+        "Confirm floor count of CITBIF (currently estimated 3 floors / 11.4m)."
+      ]
+    },
+    {
+      "id": "UTL-GEN",
+      "name": "Hostel Generators & Steam Water Setup",
+      "zone_category": "utility",
+      "zone_group": "zone1_west_hostels_and_labs",
+      "pixel_box_esri": [
+        530,
+        782,
+        576,
+        808
+      ],
+      "polygon_coords_m": [
+        [
+          -204.84,
+          -165.98
+        ],
+        [
+          -178.07,
+          -165.98
+        ],
+        [
+          -178.07,
+          -181.01
+        ],
+        [
+          -204.84,
+          -181.01
+        ],
+        [
+          -204.84,
+          -165.98
+        ]
+      ],
+      "center_m": [
+        -191.46,
+        -173.5
+      ],
+      "footprint_m": {
+        "width_x_m": 26.8,
+        "length_y_m": 15.0,
+        "area_sqm": 402.0
+      },
+      "floors": 1,
+      "height_m": 3.8,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "West",
+      "exterior_style": {
+        "wall_color": "industrial grey",
+        "roof_type": "metal shed",
+        "features": "3 separated units, pipes linked to Bhavani Hostel"
+      },
+      "interior_type": "custom",
+      "status": "newly_added",
+      "notes": "3 separated utility units between CITBIF & KUKA supplying steam/hot water & backup power to Bhavani Hostel. Gap entrance to Bhavani beside it.",
+      "pdf_references": [],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.27.jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "COE-KUKA",
+      "name": "KUKA Lab (Robotics CoE)",
+      "zone_category": "coe",
+      "zone_group": "zone1_west_hostels_and_labs",
+      "pixel_box_esri": [
+        532,
+        816,
+        578,
+        875
+      ],
+      "polygon_coords_m": [
+        [
+          -203.68,
+          -185.64
+        ],
+        [
+          -176.91,
+          -185.64
+        ],
+        [
+          -176.91,
+          -219.76
+        ],
+        [
+          -203.68,
+          -219.76
+        ],
+        [
+          -203.68,
+          -185.64
+        ]
+      ],
+      "center_m": [
+        -190.29,
+        -202.7
+      ],
+      "footprint_m": {
+        "width_x_m": 26.8,
+        "length_y_m": 34.1,
+        "area_sqm": 913.9
+      },
+      "floors": 2,
+      "height_m": 9.0,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "white/orange-accent",
+        "roof_type": "industrial slab/shed",
+        "features": "large bay doors, KUKA signage"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "KUKA India Private Limited robotics training & CoE facility. Separate from Old Mess.",
+      "pdf_references": [
+        {
+          "filename": "AICTE_Handbook_1_cd60ff98f2.pdf",
+          "title": "AICTE_Handbook_1_cd60ff98f2.pdf",
+          "pages": 315,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/centres_of_excellence/web_centres_of_e_0003_university_of_technology.png",
+        "01_website_infrastructure/centres_of_excellence/web_centres_of_e_0004_dr_k_anand_team_leader.jpg",
+        "01_website_infrastructure/centres_of_excellence/web_centres_of_e_0005_dr_r_saravanan_team_lead.jpg",
+        "01_website_infrastructure/centres_of_excellence/web_centres_of_e_0006_ms_n_kanimozhi_team_memb.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.27.jpeg"
+      ],
+      "open_questions": [
+        "Confirm height/floor count of KUKA Lab (estimated 2F / 9.0m)."
+      ]
+    },
+    {
+      "id": "COE-FRN",
+      "name": "Fronius Lab (Skill Center)",
+      "zone_category": "coe",
+      "zone_group": "zone1_west_hostels_and_labs",
+      "pixel_box_esri": [
+        534,
+        882,
+        580,
+        945
+      ],
+      "polygon_coords_m": [
+        [
+          -202.51,
+          -223.81
+        ],
+        [
+          -175.74,
+          -223.81
+        ],
+        [
+          -175.74,
+          -260.24
+        ],
+        [
+          -202.51,
+          -260.24
+        ],
+        [
+          -202.51,
+          -223.81
+        ]
+      ],
+      "center_m": [
+        -189.13,
+        -242.03
+      ],
+      "footprint_m": {
+        "width_x_m": 26.8,
+        "length_y_m": 36.4,
+        "area_sqm": 975.5
+      },
+      "floors": 2,
+      "height_m": 9.0,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "white/grey",
+        "roof_type": "industrial metal roof",
+        "features": "wide workshop bays"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Fronius India Solutions & Skill Center. Separate industrial/welding CoE.",
+      "pdf_references": [],
+      "evidence_images": [
+        "01_website_infrastructure/centres_of_excellence/web_centres_of_e_0005_dr_r_saravanan_team_lead.jpg",
+        "01_website_infrastructure/centres_of_excellence/web_centres_of_e_0006_ms_n_kanimozhi_team_memb.jpg",
+        "01_website_infrastructure/centres_of_excellence/web_centres_of_e_0007_ms_r_kavyapriya_team_mem.jpg",
+        "01_website_infrastructure/centres_of_excellence/web_centres_of_e_0008_ms_s_varsha_team_member.jpg",
+        "01_website_infrastructure/laboratories_mechanical_separate/web_laboratories_0001_laboratories.jpg",
+        "01_website_infrastructure/laboratories_mechanical_separate/web_laboratories_0002_laboratories.jpg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "UC-LAB",
+      "name": "Under-Construction New Lab Building",
+      "zone_category": "under_construction",
+      "zone_group": "zone1_west_hostels_and_labs",
+      "pixel_box_esri": [
+        536,
+        950,
+        578,
+        988
+      ],
+      "polygon_coords_m": [
+        [
+          -201.35,
+          -263.14
+        ],
+        [
+          -176.91,
+          -263.14
+        ],
+        [
+          -176.91,
+          -285.11
+        ],
+        [
+          -201.35,
+          -285.11
+        ],
+        [
+          -201.35,
+          -263.14
+        ]
+      ],
+      "center_m": [
+        -189.13,
+        -274.12
+      ],
+      "footprint_m": {
+        "width_x_m": 24.4,
+        "length_y_m": 22.0,
+        "area_sqm": 536.8
+      },
+      "floors": 2,
+      "height_m": 7.2,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "concrete frame",
+        "roof_type": "open slab / scaffolding",
+        "features": "unfinished placeholder"
+      },
+      "interior_type": "custom",
+      "status": "newly_added",
+      "notes": "Upcoming new building for labs south of Fronius Lab; model as under-construction placeholder.",
+      "pdf_references": [],
+      "evidence_images": [],
+      "open_questions": []
+    },
+    {
+      "id": "LIB-01",
+      "name": "Central Library",
+      "zone_category": "library",
+      "zone_group": "zone1_west_hostels_and_labs",
+      "pixel_box_esri": [
+        536,
+        995,
+        582,
+        1038
+      ],
+      "polygon_coords_m": [
+        [
+          -201.35,
+          -289.16
+        ],
+        [
+          -174.58,
+          -289.16
+        ],
+        [
+          -174.58,
+          -314.03
+        ],
+        [
+          -201.35,
+          -314.03
+        ],
+        [
+          -201.35,
+          -289.16
+        ]
+      ],
+      "center_m": [
+        -187.96,
+        -301.59
+      ],
+      "footprint_m": {
+        "width_x_m": 26.8,
+        "length_y_m": 24.9,
+        "area_sqm": 667.3
+      },
+      "floors": 2,
+      "height_m": 8.0,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "cream/glass",
+        "roof_type": "flat slab",
+        "features": "quiet reading wing"
+      },
+      "interior_type": "custom",
+      "status": "needs_user_confirmation",
+      "notes": "Located after Fronius Lab & before Amaravathi Hostel; gap between Library and CITAR leads into Amaravathi.",
+      "pdf_references": [
+        {
+          "filename": "4_2_4_Usage_of_Library_dee81fa505.pdf",
+          "title": "4_2_4_Usage_of_Library_dee81fa505.pdf",
+          "pages": 27,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/outer_campus_roads_temple_library_auditorium/web_outer_campus_0001_shri_parthasarathy_audit.jpg",
+        "01_website_infrastructure/outer_campus_roads_temple_library_auditorium/web_outer_campus_0002_shri_parthasarathy_audit.jpg",
+        "01_website_infrastructure/outer_campus_roads_temple_library_auditorium/web_outer_campus_0003_shri_parthasarathy_audit.jpg",
+        "01_website_infrastructure/outer_campus_roads_temple_library_auditorium/web_outer_campus_0004_shri_parthasarathy_audit.jpg"
+      ],
+      "open_questions": [
+        "Confirm Library floor count (estimated 2F / 8.0m) and exact facade color."
+      ]
+    },
+    {
+      "id": "COE-CTAR",
+      "name": "CITAR Block",
+      "zone_category": "academic_research",
+      "zone_group": "zone1_west_hostels_and_labs",
+      "pixel_box_esri": [
+        536,
+        1044,
+        582,
+        1088
+      ],
+      "polygon_coords_m": [
+        [
+          -201.35,
+          -317.5
+        ],
+        [
+          -174.58,
+          -317.5
+        ],
+        [
+          -174.58,
+          -342.94
+        ],
+        [
+          -201.35,
+          -342.94
+        ],
+        [
+          -201.35,
+          -317.5
+        ]
+      ],
+      "center_m": [
+        -187.96,
+        -330.22
+      ],
+      "footprint_m": {
+        "width_x_m": 26.8,
+        "length_y_m": 25.4,
+        "area_sqm": 680.7
+      },
+      "floors": 3,
+      "height_m": 10.8,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "cream/blue-accent",
+        "roof_type": "flat slab",
+        "features": "research labs"
+      },
+      "interior_type": "custom",
+      "status": "needs_user_confirmation",
+      "notes": "Center for Innovation, Technology & Applied Research block south of Library.",
+      "pdf_references": [
+        {
+          "filename": "CHENNAI_INSTITUTE_OF_TECHNOLOGY_INNOVATION_af2d7346d0.pdf",
+          "title": "CHENNAI_INSTITUTE_OF_TECHNOLOGY_INNOVATION_af2d7346d0.pdf",
+          "pages": 48,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/laboratories_general/web_laboratories_0001_laboratories.jpg",
+        "01_website_infrastructure/laboratories_general/web_laboratories_0002_laboratories.jpg",
+        "01_website_infrastructure/laboratories_general/web_laboratories_0003_laboratories.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-19 at 23.31.32 (1).jpeg"
+      ],
+      "open_questions": [
+        "Confirm CITAR Block floor count (estimated 3F / 10.8m)."
+      ]
+    },
+    {
+      "id": "SVC-XRX",
+      "name": "CIT Xerox Shop & Laundry",
+      "zone_category": "service",
+      "zone_group": "zone1_west_hostels_and_labs",
+      "pixel_box_esri": [
+        600,
+        1018,
+        636,
+        1072
+      ],
+      "polygon_coords_m": [
+        [
+          -164.1,
+          -302.46
+        ],
+        [
+          -143.15,
+          -302.46
+        ],
+        [
+          -143.15,
+          -333.69
+        ],
+        [
+          -164.1,
+          -333.69
+        ],
+        [
+          -164.1,
+          -302.46
+        ]
+      ],
+      "center_m": [
+        -153.63,
+        -318.08
+      ],
+      "footprint_m": {
+        "width_x_m": 20.9,
+        "length_y_m": 31.2,
+        "area_sqm": 652.1
+      },
+      "floors": 1,
+      "height_m": 3.6,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "North",
+      "exterior_style": {
+        "wall_color": "white/grey",
+        "roof_type": "sloped sheet",
+        "features": "connected shopfront; former stationary converted to full Laundry"
+      },
+      "interior_type": "custom",
+      "status": "newly_added",
+      "notes": "Xerox shop connected to Laundry (stationary shop relocated to G1 due to heavy hostel laundry demand).",
+      "pdf_references": [],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-19 at 23.31.32 (1).jpeg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.27.jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "GST-01",
+      "name": "Guest House",
+      "zone_category": "hospitality",
+      "zone_group": "zone1_west_hostels_and_labs",
+      "pixel_box_esri": [
+        642,
+        1015,
+        675,
+        1068
+      ],
+      "polygon_coords_m": [
+        [
+          -139.66,
+          -300.73
+        ],
+        [
+          -120.46,
+          -300.73
+        ],
+        [
+          -120.46,
+          -331.38
+        ],
+        [
+          -139.66,
+          -331.38
+        ],
+        [
+          -139.66,
+          -300.73
+        ]
+      ],
+      "center_m": [
+        -130.06,
+        -316.05
+      ],
+      "footprint_m": {
+        "width_x_m": 19.2,
+        "length_y_m": 30.7,
+        "area_sqm": 589.4
+      },
+      "floors": 2,
+      "height_m": 6.8,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "North",
+      "exterior_style": {
+        "wall_color": "warm cream",
+        "roof_type": "sloped/flat residential",
+        "features": "house-like structure"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Campus Guest House situated behind/after Laundry.",
+      "pdf_references": [],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-19 at 23.31.32 (1).jpeg"
+      ],
+      "open_questions": [
+        "Confirm Guest House floor count (estimated 2F / 6.8m)."
+      ]
+    },
+    {
+      "id": "PRK-CAR",
+      "name": "Car Parking Area",
+      "zone_category": "parking",
+      "zone_group": "zone2_bus_yard_and_new_blocks",
+      "pixel_box_esri": [
+        695,
+        705,
+        765,
+        770
+      ],
+      "polygon_coords_m": [
+        [
+          -108.82,
+          -121.45
+        ],
+        [
+          -68.09,
+          -121.45
+        ],
+        [
+          -68.09,
+          -159.04
+        ],
+        [
+          -108.82,
+          -159.04
+        ],
+        [
+          -108.82,
+          -121.45
+        ]
+      ],
+      "center_m": [
+        -88.45,
+        -140.24
+      ],
+      "footprint_m": {
+        "width_x_m": 40.7,
+        "length_y_m": 37.6,
+        "area_sqm": 1530.3
+      },
+      "floors": 0,
+      "height_m": 0.0,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "paved grey",
+        "roof_type": "open ground",
+        "features": "fenced with small biometric shortcut gate to Dining Hall"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Primary car/staff parking lot; separated by fence with small shortcut gate into Day Scholar Dining Hall.",
+      "pdf_references": [],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-19 at 23.31.32 (1).jpeg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.02.jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "PRK-BUS",
+      "name": "Bus Yard",
+      "zone_category": "parking",
+      "zone_group": "zone2_bus_yard_and_new_blocks",
+      "pixel_box_esri": [
+        628,
+        785,
+        735,
+        955
+      ],
+      "polygon_coords_m": [
+        [
+          -147.81,
+          -167.71
+        ],
+        [
+          -85.54,
+          -167.71
+        ],
+        [
+          -85.54,
+          -266.03
+        ],
+        [
+          -147.81,
+          -266.03
+        ],
+        [
+          -147.81,
+          -167.71
+        ]
+      ],
+      "center_m": [
+        -116.68,
+        -216.87
+      ],
+      "footprint_m": {
+        "width_x_m": 62.3,
+        "length_y_m": 98.3,
+        "area_sqm": 6124.1
+      },
+      "floors": 0,
+      "height_m": 0.0,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "South",
+      "exterior_style": {
+        "wall_color": "unpaved/concrete",
+        "roof_type": "open yard",
+        "features": "parallel rows of college buses"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Central college bus yard separated by road from Zone A & B major buildings.",
+      "pdf_references": [],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-19 at 23.31.32 (1).jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "JNC-TEA",
+      "name": "Tea Time Junction (Blue Shed)",
+      "zone_category": "landmark",
+      "zone_group": "zone2_bus_yard_and_new_blocks",
+      "pixel_box_esri": [
+        798,
+        762,
+        822,
+        782
+      ],
+      "polygon_coords_m": [
+        [
+          -48.88,
+          -154.41
+        ],
+        [
+          -34.92,
+          -154.41
+        ],
+        [
+          -34.92,
+          -165.98
+        ],
+        [
+          -48.88,
+          -165.98
+        ],
+        [
+          -48.88,
+          -154.41
+        ]
+      ],
+      "center_m": [
+        -41.9,
+        -160.19
+      ],
+      "footprint_m": {
+        "width_x_m": 14.0,
+        "length_y_m": 11.6,
+        "area_sqm": 162.4
+      },
+      "floors": 1,
+      "height_m": 3.2,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "North",
+      "exterior_style": {
+        "wall_color": "blue metal roof",
+        "roof_type": "open shed",
+        "features": "landmark stall at 4-way road junction"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Connects Parking-A road, A-B road, Podhigai D entrance, and covered walkway between C & D/E/F.",
+      "pdf_references": [],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-19 at 23.31.32 (1).jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "ACA-ABCD",
+      "name": "New Academic Complex (Blocks A, B, C, D + PB Court)",
+      "zone_category": "academic",
+      "zone_group": "zone2_bus_yard_and_new_blocks",
+      "pixel_box_esri": [
+        750,
+        782,
+        842,
+        836
+      ],
+      "polygon_coords_m": [
+        [
+          -76.81,
+          -165.98
+        ],
+        [
+          -23.28,
+          -165.98
+        ],
+        [
+          -23.28,
+          -197.21
+        ],
+        [
+          -76.81,
+          -197.21
+        ],
+        [
+          -76.81,
+          -165.98
+        ]
+      ],
+      "center_m": [
+        -50.05,
+        -181.59
+      ],
+      "footprint_m": {
+        "width_x_m": 53.5,
+        "length_y_m": 31.2,
+        "area_sqm": 1669.2
+      },
+      "floors": 4,
+      "height_m": 14.4,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "North",
+      "exterior_style": {
+        "wall_color": "white/light blue",
+        "roof_type": "flat slab",
+        "features": "4 combined blocks enclosing Pickleball Court; trees along path"
+      },
+      "interior_type": "standard_classroom",
+      "status": "newly_added",
+      "notes": "Combined 4-block new building (A, B, C, D) with interior Pickleball Court. Compound separates A & B.",
+      "pdf_references": [
+        {
+          "filename": "STRATEGIC_PLAN_2026_2030_1efd147901.pdf",
+          "title": "STRATEGIC_PLAN_2026_2030_1efd147901.pdf",
+          "pages": 4,
+          "status": "pdf_baseline"
+        },
+        {
+          "filename": "CIT_International_Brochure_2026_57011ce546.pdf",
+          "title": "CIT_International_Brochure_2026_57011ce546.pdf",
+          "pages": 8,
+          "status": "pdf_baseline"
+        },
+        {
+          "filename": "CIT_Admission_Brochure_2026_19097d8ab8.pdf",
+          "title": "CIT_Admission_Brochure_2026_19097d8ab8.pdf",
+          "pages": 8,
+          "status": "pdf_baseline"
+        },
+        {
+          "filename": "AICTE_Handbook_1_cd60ff98f2.pdf",
+          "title": "AICTE_Handbook_1_cd60ff98f2.pdf",
+          "pages": 315,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/classrooms_and_seminars/web_classrooms_a_0001_mini_auditorium_and_semi.jpg",
+        "01_website_infrastructure/classrooms_and_seminars/web_classrooms_a_0002_mini_auditorium_and_semi.jpg",
+        "01_website_infrastructure/classrooms_and_seminars/web_classrooms_a_0003_mini_auditorium_and_semi.jpg",
+        "01_website_infrastructure/classrooms_and_seminars/web_classrooms_a_0004_mini_auditorium_and_semi.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-19 at 23.31.32 (1).jpeg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.02.jpeg"
+      ],
+      "open_questions": [
+        "Confirm exact floor count of Blocks A\u2013D (estimated 4F / 14.4m)."
+      ]
+    },
+    {
+      "id": "MESS-NEW",
+      "name": "New Mess Hall & Gym (Zone B)",
+      "zone_category": "mess_foodcourt",
+      "zone_group": "zone2_bus_yard_and_new_blocks",
+      "pixel_box_esri": [
+        750,
+        842,
+        842,
+        902
+      ],
+      "polygon_coords_m": [
+        [
+          -76.81,
+          -200.68
+        ],
+        [
+          -23.28,
+          -200.68
+        ],
+        [
+          -23.28,
+          -235.38
+        ],
+        [
+          -76.81,
+          -235.38
+        ],
+        [
+          -76.81,
+          -200.68
+        ]
+      ],
+      "center_m": [
+        -50.05,
+        -218.03
+      ],
+      "footprint_m": {
+        "width_x_m": 53.5,
+        "length_y_m": 34.7,
+        "area_sqm": 1856.5
+      },
+      "floors": 3,
+      "height_m": 12.0,
+      "stacked_over": null,
+      "stacked_layers": [
+        {
+          "level": "Ground (0F)",
+          "use": "New Mess Hall"
+        },
+        {
+          "level": "1st Floor (1F)",
+          "use": "New Mess Hall"
+        },
+        {
+          "level": "2nd Floor (2F)",
+          "use": "Gym"
+        }
+      ],
+      "entrance_side": "North",
+      "exterior_style": {
+        "wall_color": "white/grey",
+        "roof_type": "flat slab / truss",
+        "features": "newly launched separate mess building"
+      },
+      "interior_type": "custom",
+      "status": "newly_added",
+      "notes": "Separate from Old Mess! 3 floors: Ground = Mess Hall, 1st = Mess Hall, 2nd = Gym.",
+      "pdf_references": [
+        {
+          "filename": "STRATEGIC_PLAN_2026_2030_1efd147901.pdf",
+          "title": "STRATEGIC_PLAN_2026_2030_1efd147901.pdf",
+          "pages": 4,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0001_students_having_meals_in.jpg",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0002_nss_volunteers_with_thei.jpg",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0003_students_ordering_at_the.jpg",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0004_students_at_the_caf_coff.jpg",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0005_meat_eat_and_caf_coffee_.jpg",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0006_students_at_the_meat_eat.jpg",
+        "01_website_infrastructure/gym_and_sports/web_gym_and_spor_0001_yoga_1.jpg",
+        "01_website_infrastructure/gym_and_sports/web_gym_and_spor_0002_volley_ball.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-19 at 23.31.32 (1).jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "UC-MESS",
+      "name": "Under-Construction Extension (below Zone B)",
+      "zone_category": "under_construction",
+      "zone_group": "zone2_bus_yard_and_new_blocks",
+      "pixel_box_esri": [
+        755,
+        905,
+        835,
+        938
+      ],
+      "polygon_coords_m": [
+        [
+          -73.91,
+          -237.11
+        ],
+        [
+          -27.35,
+          -237.11
+        ],
+        [
+          -27.35,
+          -256.2
+        ],
+        [
+          -73.91,
+          -256.2
+        ],
+        [
+          -73.91,
+          -237.11
+        ]
+      ],
+      "center_m": [
+        -50.63,
+        -246.65
+      ],
+      "footprint_m": {
+        "width_x_m": 46.6,
+        "length_y_m": 19.1,
+        "area_sqm": 890.1
+      },
+      "floors": 1,
+      "height_m": 3.8,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "concrete",
+        "roof_type": "open unfinished",
+        "features": "under construction"
+      },
+      "interior_type": "custom",
+      "status": "newly_added",
+      "notes": "Unfinished construction extension directly south of New Mess Hall (Zone B).",
+      "pdf_references": [],
+      "evidence_images": [],
+      "open_questions": []
+    },
+    {
+      "id": "GATE-MAIN",
+      "name": "Main Gate (SH 113 Entrance)",
+      "zone_category": "gate",
+      "zone_group": "zone3_main_block_and_entrance",
+      "pixel_box_esri": [
+        872,
+        488,
+        892,
+        502
+      ],
+      "polygon_coords_m": [
+        [
+          -5.82,
+          4.05
+        ],
+        [
+          5.82,
+          4.05
+        ],
+        [
+          5.82,
+          -4.05
+        ],
+        [
+          -5.82,
+          -4.05
+        ],
+        [
+          -5.82,
+          4.05
+        ]
+      ],
+      "center_m": [
+        0.0,
+        0.0
+      ],
+      "footprint_m": {
+        "width_x_m": 11.6,
+        "length_y_m": 8.1,
+        "area_sqm": 94.0
+      },
+      "floors": 1,
+      "height_m": 5.5,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "North",
+      "exterior_style": {
+        "wall_color": "grey/blue arch",
+        "roof_type": "arched portal",
+        "features": "CIT Chennai logo, bike parking side, visitors/cars/bikes"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Origin anchor (0, 0). On Kundrathur\u2013Sriperumbudur Rd (SH 113). Buses use separate side entrance.",
+      "pdf_references": [
+        {
+          "filename": "CIT_NIRF_overall_0e139eadcf.pdf",
+          "title": "CIT_NIRF_overall_0e139eadcf.pdf",
+          "pages": 16,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/Screenshot 2026-12-20 002634.png",
+        "01_website_infrastructure/outer_campus_roads_temple_library_auditorium/web_outer_campus_0001_shri_parthasarathy_audit.jpg",
+        "01_website_infrastructure/outer_campus_roads_temple_library_auditorium/web_outer_campus_0002_shri_parthasarathy_audit.jpg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "HC-ATM",
+      "name": "Watchman Room, Health Clinic & SBI ATM",
+      "zone_category": "health_center",
+      "zone_group": "zone3_main_block_and_entrance",
+      "pixel_box_esri": [
+        865,
+        503,
+        906,
+        532
+      ],
+      "polygon_coords_m": [
+        [
+          -9.89,
+          -4.63
+        ],
+        [
+          13.97,
+          -4.63
+        ],
+        [
+          13.97,
+          -21.4
+        ],
+        [
+          -9.89,
+          -21.4
+        ],
+        [
+          -9.89,
+          -4.63
+        ]
+      ],
+      "center_m": [
+        2.04,
+        -13.01
+      ],
+      "footprint_m": {
+        "width_x_m": 23.9,
+        "length_y_m": 16.8,
+        "area_sqm": 401.5
+      },
+      "floors": 1,
+      "height_m": 3.5,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "white/blue signage",
+        "roof_type": "flat slab",
+        "features": "connected watchman booth + clinic + SBI ATM"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Immediately inside Main Gate: watchman room connected to Health Clinic Center and SBI ATM.",
+      "pdf_references": [],
+      "evidence_images": [
+        "01_website_infrastructure/health_center/web_health_cente_0001_health_center.jpg",
+        "01_website_infrastructure/health_center/web_health_cente_0002_health_center.jpg",
+        "01_website_infrastructure/health_center/web_health_cente_0003_health_center.jpg",
+        "01_website_infrastructure/health_center/web_health_cente_0004_health_center.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-19 at 23.31.32 (1).jpeg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.02.jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "TMP-01",
+      "name": "Vinayagar Temple",
+      "zone_category": "temple",
+      "zone_group": "zone3_main_block_and_entrance",
+      "pixel_box_esri": [
+        875,
+        536,
+        902,
+        560
+      ],
+      "polygon_coords_m": [
+        [
+          -4.07,
+          -23.71
+        ],
+        [
+          11.64,
+          -23.71
+        ],
+        [
+          11.64,
+          -37.59
+        ],
+        [
+          -4.07,
+          -37.59
+        ],
+        [
+          -4.07,
+          -23.71
+        ]
+      ],
+      "center_m": [
+        3.78,
+        -30.65
+      ],
+      "footprint_m": {
+        "width_x_m": 15.7,
+        "length_y_m": 13.9,
+        "area_sqm": 218.2
+      },
+      "floors": 1,
+      "height_m": 5.0,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "white/gold gopuram",
+        "roof_type": "traditional gopuram",
+        "features": "front campus temple"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Opposite two-way road/F4 zone along Main Gate axis before Day Scholar Dining Hall.",
+      "pdf_references": [],
+      "evidence_images": [
+        "01_website_infrastructure/outer_campus_roads_temple_library_auditorium/web_outer_campus_0003_shri_parthasarathy_audit.jpg",
+        "01_website_infrastructure/outer_campus_roads_temple_library_auditorium/web_outer_campus_0004_shri_parthasarathy_audit.jpg",
+        "01_website_infrastructure/outer_campus_roads_temple_library_auditorium/web_outer_campus_0005_digital_library_resource.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.02.jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "DIN-DS",
+      "name": "Day Scholar Dining Hall (Home Food)",
+      "zone_category": "mess_foodcourt",
+      "zone_group": "zone3_main_block_and_entrance",
+      "pixel_box_esri": [
+        868,
+        566,
+        908,
+        608
+      ],
+      "polygon_coords_m": [
+        [
+          -8.15,
+          -41.06
+        ],
+        [
+          15.13,
+          -41.06
+        ],
+        [
+          15.13,
+          -65.35
+        ],
+        [
+          -8.15,
+          -65.35
+        ],
+        [
+          -8.15,
+          -41.06
+        ]
+      ],
+      "center_m": [
+        3.49,
+        -53.21
+      ],
+      "footprint_m": {
+        "width_x_m": 23.3,
+        "length_y_m": 24.3,
+        "area_sqm": 566.2
+      },
+      "floors": 1,
+      "height_m": 3.8,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "cream/green roof",
+        "roof_type": "sloped sheet",
+        "features": "open sides, staff biometric gate from parking"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "For day scholars bringing home food; photo of Central Fountain (002555) taken from here. Fenced shortcut gate from Car Parking.",
+      "pdf_references": [],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/Screenshot 2026-12-20 002555.png",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0001_students_having_meals_in.jpg",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0002_nss_volunteers_with_thei.jpg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "LMK-FNT",
+      "name": "Central Fountain & Two-Way Plaza",
+      "zone_category": "landmark",
+      "zone_group": "zone3_main_block_and_entrance",
+      "pixel_box_esri": [
+        922,
+        606,
+        956,
+        636
+      ],
+      "polygon_coords_m": [
+        [
+          23.28,
+          -64.19
+        ],
+        [
+          43.06,
+          -64.19
+        ],
+        [
+          43.06,
+          -81.54
+        ],
+        [
+          23.28,
+          -81.54
+        ],
+        [
+          23.28,
+          -64.19
+        ]
+      ],
+      "center_m": [
+        33.17,
+        -72.87
+      ],
+      "footprint_m": {
+        "width_x_m": 19.8,
+        "length_y_m": 17.3,
+        "area_sqm": 342.5
+      },
+      "floors": 0,
+      "height_m": 0.0,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "North",
+      "exterior_style": {
+        "wall_color": "stone/yellow tiered",
+        "roof_type": "open plaza",
+        "features": "tiered circular fountain on two-way entrance road"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Centerpiece between Day Scholar Dining Hall and Main Block M/C; two-way road splits around it.",
+      "pdf_references": [],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/Screenshot 2026-12-20 002555.png",
+        "04_user_inputs/sketches/source_citimages/Screenshot 2026-12-20 002417.png"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "PRK-MINI",
+      "name": "Mini Park & Sriram Parthasarathy's Father Statue",
+      "zone_category": "park",
+      "zone_group": "zone3_main_block_and_entrance",
+      "pixel_box_esri": [
+        902,
+        638,
+        976,
+        662
+      ],
+      "polygon_coords_m": [
+        [
+          11.64,
+          -82.7
+        ],
+        [
+          54.7,
+          -82.7
+        ],
+        [
+          54.7,
+          -96.58
+        ],
+        [
+          11.64,
+          -96.58
+        ],
+        [
+          11.64,
+          -82.7
+        ]
+      ],
+      "center_m": [
+        33.17,
+        -89.64
+      ],
+      "footprint_m": {
+        "width_x_m": 43.1,
+        "length_y_m": 13.9,
+        "area_sqm": 599.1
+      },
+      "floors": 0,
+      "height_m": 0.0,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "North",
+      "exterior_style": {
+        "wall_color": "green lawn/trees",
+        "roof_type": "open park",
+        "features": "shaded seating, garden trees, bronze statue"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Directly opposite front of Main Block C/M; mini park opposite statue (confirmed in aerial drone 002417).",
+      "pdf_references": [],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/Screenshot 2026-12-20 002657.png",
+        "04_user_inputs/sketches/source_citimages/Screenshot 2026-12-20 002417.png"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "ZONE-F2",
+      "name": "F2 (Partial CIT / External Boundary)",
+      "zone_category": "boundary",
+      "zone_group": "zone3_main_block_and_entrance",
+      "pixel_box_esri": [
+        940,
+        442,
+        1020,
+        526
+      ],
+      "polygon_coords_m": [
+        [
+          33.75,
+          30.65
+        ],
+        [
+          80.31,
+          30.65
+        ],
+        [
+          80.31,
+          -17.93
+        ],
+        [
+          33.75,
+          -17.93
+        ],
+        [
+          33.75,
+          30.65
+        ]
+      ],
+      "center_m": [
+        57.03,
+        6.36
+      ],
+      "footprint_m": {
+        "width_x_m": 46.6,
+        "length_y_m": 48.6,
+        "area_sqm": 2264.8
+      },
+      "floors": 1,
+      "height_m": 3.0,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "South",
+      "exterior_style": {
+        "wall_color": "mixed",
+        "roof_type": "mixed",
+        "features": "partially external ownership"
+      },
+      "interior_type": "custom",
+      "status": "needs_user_confirmation",
+      "notes": "Partially belongs to CIT Chennai and partially to other owners; keep low-detail boundary marker.",
+      "pdf_references": [],
+      "evidence_images": [],
+      "open_questions": [
+        "Confirm exact property line cutting through F2 so we don't model external buildings as CIT."
+      ]
+    },
+    {
+      "id": "ZONE-F3",
+      "name": "F3 (Temp Construction Workers Zone)",
+      "zone_category": "under_construction",
+      "zone_group": "zone3_main_block_and_entrance",
+      "pixel_box_esri": [
+        770,
+        550,
+        845,
+        622
+      ],
+      "polygon_coords_m": [
+        [
+          -65.18,
+          -31.81
+        ],
+        [
+          -21.53,
+          -31.81
+        ],
+        [
+          -21.53,
+          -73.45
+        ],
+        [
+          -65.18,
+          -73.45
+        ],
+        [
+          -65.18,
+          -31.81
+        ]
+      ],
+      "center_m": [
+        -43.35,
+        -52.63
+      ],
+      "footprint_m": {
+        "width_x_m": 43.6,
+        "length_y_m": 41.6,
+        "area_sqm": 1813.8
+      },
+      "floors": 1,
+      "height_m": 3.0,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "temp sheet",
+        "roof_type": "temporary sheds",
+        "features": "worker housing"
+      },
+      "interior_type": "custom",
+      "status": "newly_added",
+      "notes": "Temporary zone for workers staying for upcoming construction.",
+      "pdf_references": [],
+      "evidence_images": [],
+      "open_questions": []
+    },
+    {
+      "id": "ACA-M",
+      "name": "Main Block \u2014 M Wing (Entrance, Pennai Hall, CDC)",
+      "zone_category": "academic",
+      "zone_group": "zone3_main_block_and_entrance",
+      "pixel_box_esri": [
+        868,
+        665,
+        1005,
+        694
+      ],
+      "polygon_coords_m": [
+        [
+          -8.15,
+          -98.31
+        ],
+        [
+          71.58,
+          -98.31
+        ],
+        [
+          71.58,
+          -115.09
+        ],
+        [
+          -8.15,
+          -115.09
+        ],
+        [
+          -8.15,
+          -98.31
+        ]
+      ],
+      "center_m": [
+        31.72,
+        -106.7
+      ],
+      "footprint_m": {
+        "width_x_m": 79.7,
+        "length_y_m": 16.8,
+        "area_sqm": 1339.0
+      },
+      "floors": 4,
+      "height_m": 15.2,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "North",
+      "exterior_style": {
+        "wall_color": "white/cream/maroon accents",
+        "roof_type": "flat slab + solar panels",
+        "features": "grand arched entrance (002359, 002438), exterior bulbs"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Entrance wing ('M' prefix, e.g. MT = 3rd floor). Houses Principal's office, Pennai Hall (1F), CDC placement area, IA Lab & Drone Lab (ground rightmost edge).",
+      "pdf_references": [
+        {
+          "filename": "CIT_NIRF_overall_0e139eadcf.pdf",
+          "title": "CIT_NIRF_overall_0e139eadcf.pdf",
+          "pages": 16,
+          "status": "pdf_baseline"
+        },
+        {
+          "filename": "STRATEGIC_PLAN_2026_2030_1efd147901.pdf",
+          "title": "STRATEGIC_PLAN_2026_2030_1efd147901.pdf",
+          "pages": 4,
+          "status": "pdf_baseline"
+        },
+        {
+          "filename": "AICTE_Handbook_1_cd60ff98f2.pdf",
+          "title": "AICTE_Handbook_1_cd60ff98f2.pdf",
+          "pages": 315,
+          "status": "pdf_baseline"
+        },
+        {
+          "filename": "4_1_3_ICT_Enabled_Facilities_6520ccf740.pdf",
+          "title": "4_1_3_ICT_Enabled_Facilities_6520ccf740.pdf",
+          "pages": 54,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/Screenshot 2026-12-20 002359.png",
+        "04_user_inputs/sketches/source_citimages/Screenshot 2026-12-20 002438.png",
+        "04_user_inputs/sketches/source_citimages/Screenshot 2026-12-20 002417.png",
+        "01_website_infrastructure/classrooms_and_seminars/web_classrooms_a_0001_mini_auditorium_and_semi.jpg",
+        "01_website_infrastructure/classrooms_and_seminars/web_classrooms_a_0002_mini_auditorium_and_semi.jpg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "ACA-C",
+      "name": "Main Block \u2014 C Wings (Solar Courtyard Classrooms)",
+      "zone_category": "academic",
+      "zone_group": "zone3_main_block_and_entrance",
+      "pixel_box_esri": [
+        865,
+        696,
+        1015,
+        784
+      ],
+      "polygon_coords_m": [
+        [
+          -9.89,
+          -116.24
+        ],
+        [
+          77.4,
+          -116.24
+        ],
+        [
+          77.4,
+          -167.13
+        ],
+        [
+          -9.89,
+          -167.13
+        ],
+        [
+          -9.89,
+          -116.24
+        ]
+      ],
+      "center_m": [
+        33.75,
+        -141.69
+      ],
+      "footprint_m": {
+        "width_x_m": 87.3,
+        "length_y_m": 50.9,
+        "area_sqm": 4443.6
+      },
+      "floors": 4,
+      "height_m": 14.4,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "North",
+      "exterior_style": {
+        "wall_color": "cream/white",
+        "roof_type": "flat slab + solar array",
+        "features": "2 inner tennis court voids, repetitive classroom windows"
+      },
+      "interior_type": "standard_classroom",
+      "status": "verified",
+      "notes": "4 floors named G, F (1st), S (2nd), T (3rd) \u2014 e.g. T13. Mostly classrooms (uses reusable Standard_CIT_Classroom instance). Two inner courtyard voids used as tennis courts.",
+      "pdf_references": [
+        {
+          "filename": "CIT_NIRF_overall_0e139eadcf.pdf",
+          "title": "CIT_NIRF_overall_0e139eadcf.pdf",
+          "pages": 16,
+          "status": "pdf_baseline"
+        },
+        {
+          "filename": "4_1_3_ICT_Enabled_Facilities_6520ccf740.pdf",
+          "title": "4_1_3_ICT_Enabled_Facilities_6520ccf740.pdf",
+          "pages": 54,
+          "status": "pdf_baseline"
+        },
+        {
+          "filename": "4_3_2_Student_Computer_Ratio_1495204847.pdf",
+          "title": "4_3_2_Student_Computer_Ratio_1495204847.pdf",
+          "pages": 26,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/classrooms_and_seminars/web_classrooms_a_0001_mini_auditorium_and_semi.jpg",
+        "01_website_infrastructure/classrooms_and_seminars/web_classrooms_a_0002_mini_auditorium_and_semi.jpg",
+        "01_website_infrastructure/classrooms_and_seminars/web_classrooms_a_0003_mini_auditorium_and_semi.jpg",
+        "01_website_infrastructure/classrooms_and_seminars/web_classrooms_a_0004_mini_auditorium_and_semi.jpg",
+        "04_user_inputs/sketches/source_citimages/Screenshot 2026-12-20 002610.png"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "H-POD-B",
+      "name": "Podhigai Boys Hostel (Zone D)",
+      "zone_category": "hostel",
+      "zone_group": "zone4_old_mess_stacked_and_podhigai",
+      "pixel_box_esri": [
+        858,
+        798,
+        892,
+        904
+      ],
+      "polygon_coords_m": [
+        [
+          -13.97,
+          -175.23
+        ],
+        [
+          5.82,
+          -175.23
+        ],
+        [
+          5.82,
+          -236.53
+        ],
+        [
+          -13.97,
+          -236.53
+        ],
+        [
+          -13.97,
+          -175.23
+        ]
+      ],
+      "center_m": [
+        -4.07,
+        -205.88
+      ],
+      "footprint_m": {
+        "width_x_m": 19.8,
+        "length_y_m": 61.3,
+        "area_sqm": 1213.7
+      },
+      "floors": 4,
+      "height_m": 12.8,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "North",
+      "exterior_style": {
+        "wall_color": "cream/white",
+        "roof_type": "flat slab + solar panels",
+        "features": "west N-S strip south of Main Block"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Podhigai Boys Hostel. Separated from E (Old Mess) by road connected to outer bus route. [PROVISIONAL 4F DEFAULT per grill_notes.md \u2014 confirm actual floor count]",
+      "pdf_references": [
+        {
+          "filename": "hostelrules_4e7c56cde2.pdf",
+          "title": "hostelrules_4e7c56cde2.pdf",
+          "pages": 1,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0001_02_hostel_3.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0002_01_hostel_building_2_1.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0003_03_hostel_5.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-19 at 23.31.32 (1).jpeg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.02.jpeg"
+      ],
+      "open_questions": [
+        "Confirm floor count of Podhigai Boys Hostel (D) \u2014 currently estimated 4F / 12.8m."
+      ]
+    },
+    {
+      "id": "MESS-OLD",
+      "name": "Old Mess Hall + Stacked Labs/CoEs (Zone E)",
+      "zone_category": "mess_stacked",
+      "zone_group": "zone4_old_mess_stacked_and_podhigai",
+      "pixel_box_esri": [
+        920,
+        798,
+        958,
+        902
+      ],
+      "polygon_coords_m": [
+        [
+          22.11,
+          -175.23
+        ],
+        [
+          44.23,
+          -175.23
+        ],
+        [
+          44.23,
+          -235.38
+        ],
+        [
+          22.11,
+          -235.38
+        ],
+        [
+          22.11,
+          -175.23
+        ]
+      ],
+      "center_m": [
+        33.17,
+        -205.3
+      ],
+      "footprint_m": {
+        "width_x_m": 22.1,
+        "length_y_m": 60.1,
+        "area_sqm": 1328.2
+      },
+      "floors": 4,
+      "height_m": 15.2,
+      "stacked_over": null,
+      "stacked_layers": [
+        {
+          "level": "Ground (0F)",
+          "use": "Old Mess Hall (2 entrances flanking central stairs)"
+        },
+        {
+          "level": "1st Floor (1F)",
+          "use": "General Computing / Blocks 1\u20133 Labs"
+        },
+        {
+          "level": "2nd Floor (2F)",
+          "use": "Exam Floor \u2014 ICT / TCS iON Digital Zone"
+        },
+        {
+          "level": "3rd Floor (3F)",
+          "use": "CITIL Incubation Center, CITBIF portraits, Design Lab, Daimler Lab, Ruby Lab, ECM Lab"
+        }
+      ],
+      "entrance_side": "North",
+      "exterior_style": {
+        "wall_color": "cream/grey",
+        "roof_type": "large pitched/corrugated hall + side slab",
+        "features": "2 ground entrances flanking central stairs"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "CRITICAL STACKED RULE: Ground = Old Mess Hall (2 entrances left & right of central stairs). Upper 3 floors = ICT/Labs/CoEs. Mechanical labs are NEVER placed here.",
+      "pdf_references": [
+        {
+          "filename": "AICTE_Handbook_1_cd60ff98f2.pdf",
+          "title": "AICTE_Handbook_1_cd60ff98f2.pdf",
+          "pages": 315,
+          "status": "pdf_baseline"
+        },
+        {
+          "filename": "4_1_3_ICT_Enabled_Facilities_6520ccf740.pdf",
+          "title": "4_1_3_ICT_Enabled_Facilities_6520ccf740.pdf",
+          "pages": 54,
+          "status": "pdf_baseline"
+        },
+        {
+          "filename": "4_3_2_Student_Computer_Ratio_1495204847.pdf",
+          "title": "4_3_2_Student_Computer_Ratio_1495204847.pdf",
+          "pages": 26,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0001_students_having_meals_in.jpg",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0002_nss_volunteers_with_thei.jpg",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0003_students_ordering_at_the.jpg",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0004_students_at_the_caf_coff.jpg",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0005_meat_eat_and_caf_coffee_.jpg",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0006_students_at_the_meat_eat.jpg",
+        "01_website_infrastructure/laboratories_general/web_laboratories_0001_laboratories.jpg",
+        "01_website_infrastructure/laboratories_general/web_laboratories_0002_laboratories.jpg",
+        "01_website_infrastructure/laboratories_general/web_laboratories_0003_laboratories.jpg",
+        "01_website_infrastructure/laboratories_general/web_laboratories_0004_laboratories.jpg",
+        "01_website_infrastructure/centres_of_excellence/web_centres_of_e_0001_centre_for_biomedical_en.jpg",
+        "01_website_infrastructure/centres_of_excellence/web_centres_of_e_0002_ciil_central_institute_o.png"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "H-POD-G",
+      "name": "Podhigai Girls Hostel (Zone F)",
+      "zone_category": "hostel",
+      "zone_group": "zone4_old_mess_stacked_and_podhigai",
+      "pixel_box_esri": [
+        980,
+        796,
+        1012,
+        898
+      ],
+      "polygon_coords_m": [
+        [
+          57.03,
+          -174.07
+        ],
+        [
+          75.65,
+          -174.07
+        ],
+        [
+          75.65,
+          -233.06
+        ],
+        [
+          57.03,
+          -233.06
+        ],
+        [
+          57.03,
+          -174.07
+        ]
+      ],
+      "center_m": [
+        66.34,
+        -203.57
+      ],
+      "footprint_m": {
+        "width_x_m": 18.6,
+        "length_y_m": 59.0,
+        "area_sqm": 1097.4
+      },
+      "floors": 4,
+      "height_m": 12.8,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "North",
+      "exterior_style": {
+        "wall_color": "cream/white",
+        "roof_type": "flat slab + solar panels",
+        "features": "east N-S strip south of Main Block"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Podhigai Girls Hostel. [PROVISIONAL 4F DEFAULT per grill_notes.md \u2014 confirm actual floor count]",
+      "pdf_references": [
+        {
+          "filename": "hostelrules_4e7c56cde2.pdf",
+          "title": "hostelrules_4e7c56cde2.pdf",
+          "pages": 1,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0005_04_smart_laundry_4.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0006_04_smart_laundry_6.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0007_05_img_2359.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-19 at 23.31.32 (1).jpeg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.02.jpeg"
+      ],
+      "open_questions": [
+        "Confirm floor count of Podhigai Girls Hostel (F) \u2014 currently estimated 4F / 12.8m."
+      ]
+    },
+    {
+      "id": "CAN-APR",
+      "name": "Apoorva & Small Canteen",
+      "zone_category": "mess_foodcourt",
+      "zone_group": "zone4_old_mess_stacked_and_podhigai",
+      "pixel_box_esri": [
+        1018,
+        790,
+        1054,
+        822
+      ],
+      "polygon_coords_m": [
+        [
+          79.14,
+          -170.6
+        ],
+        [
+          100.09,
+          -170.6
+        ],
+        [
+          100.09,
+          -189.11
+        ],
+        [
+          79.14,
+          -189.11
+        ],
+        [
+          79.14,
+          -170.6
+        ]
+      ],
+      "center_m": [
+        89.62,
+        -179.86
+      ],
+      "footprint_m": {
+        "width_x_m": 20.9,
+        "length_y_m": 18.5,
+        "area_sqm": 386.6
+      },
+      "floors": 1,
+      "height_m": 3.5,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "North",
+      "exterior_style": {
+        "wall_color": "light sheet",
+        "roof_type": "sloped canopy",
+        "features": "open counter beside bus queue"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "East/right of Podhigai Girls (F). Buses stack past Apoorva toward Ground turning area.",
+      "pdf_references": [],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-19 at 23.31.32 (1).jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "SPT-GND",
+      "name": "CIT College Ground",
+      "zone_category": "sports",
+      "zone_group": "zone5_6_ground_sports_and_back_gate",
+      "pixel_box_esri": [
+        1032,
+        626,
+        1266,
+        796
+      ],
+      "polygon_coords_m": [
+        [
+          87.29,
+          -75.76
+        ],
+        [
+          217.5,
+          -75.76
+        ],
+        [
+          217.5,
+          -174.07
+        ],
+        [
+          87.29,
+          -174.07
+        ],
+        [
+          87.29,
+          -75.76
+        ]
+      ],
+      "center_m": [
+        152.4,
+        -124.91
+      ],
+      "footprint_m": {
+        "width_x_m": 130.2,
+        "length_y_m": 98.3,
+        "area_sqm": 12800.9
+      },
+      "floors": 0,
+      "height_m": 0.0,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "West",
+      "exterior_style": {
+        "wall_color": "green grass/soil pitch",
+        "roof_type": "open ground",
+        "features": "chain-link fence, perimeter trees, walking track, squared bus turning corner"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Main campus playground. Takshashila festival temporary sets are EXCLUDED from 3D model. East fence edge trimmed to x=217.5m to provide clear N-S bus exit corridor west of LAB-ADD/LAB-BAJA.",
+      "pdf_references": [],
+      "evidence_images": [
+        "01_website_infrastructure/gym_and_sports/web_gym_and_spor_0003_indoor_games.jpg",
+        "01_website_infrastructure/gym_and_sports/web_gym_and_spor_0004_foot_ball_ground.jpg",
+        "01_website_infrastructure/gym_and_sports/web_gym_and_spor_0005_flame_fitness_studio_2.jpg",
+        "01_website_infrastructure/gym_and_sports/web_gym_and_spor_0006_flame_fitness_studio_1.jpg",
+        "02_social_2025_2026_clean/youtube_frames_2025_2026/yt_0001.jpg",
+        "02_social_2025_2026_clean/youtube_frames_2025_2026/yt_0002.jpg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "SVC-G1",
+      "name": "Stationary Shop, PET Room & Biotech Garden (G1)",
+      "zone_category": "service",
+      "zone_group": "zone5_6_ground_sports_and_back_gate",
+      "pixel_box_esri": [
+        1020,
+        560,
+        1072,
+        608
+      ],
+      "polygon_coords_m": [
+        [
+          80.31,
+          -37.59
+        ],
+        [
+          110.57,
+          -37.59
+        ],
+        [
+          110.57,
+          -65.35
+        ],
+        [
+          80.31,
+          -65.35
+        ],
+        [
+          80.31,
+          -37.59
+        ]
+      ],
+      "center_m": [
+        95.44,
+        -51.47
+      ],
+      "footprint_m": {
+        "width_x_m": 30.3,
+        "length_y_m": 27.8,
+        "area_sqm": 842.3
+      },
+      "floors": 1,
+      "height_m": 3.5,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "South",
+      "exterior_style": {
+        "wall_color": "white/grey",
+        "roof_type": "flat/octagonal canopy",
+        "features": "partitioned biotech plant garden beside PET room"
+      },
+      "interior_type": "custom",
+      "status": "newly_added",
+      "notes": "Stationary shop relocated here from Zone 1; includes Physical Education (PET) Room + Biotech mini garden.",
+      "pdf_references": [],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.02.jpeg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.15.jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "CAN-G2",
+      "name": "Arusuvai Food Court (Main Canteen) + Gym (G2)",
+      "zone_category": "mess_foodcourt",
+      "zone_group": "zone5_6_ground_sports_and_back_gate",
+      "pixel_box_esri": [
+        1074,
+        535,
+        1142,
+        610
+      ],
+      "polygon_coords_m": [
+        [
+          111.73,
+          -23.13
+        ],
+        [
+          151.3,
+          -23.13
+        ],
+        [
+          151.3,
+          -66.51
+        ],
+        [
+          111.73,
+          -66.51
+        ],
+        [
+          111.73,
+          -23.13
+        ]
+      ],
+      "center_m": [
+        131.52,
+        -44.82
+      ],
+      "footprint_m": {
+        "width_x_m": 39.6,
+        "length_y_m": 43.4,
+        "area_sqm": 1718.6
+      },
+      "floors": 2,
+      "height_m": 7.6,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "South",
+      "exterior_style": {
+        "wall_color": "cream/green-roof shelter",
+        "roof_type": "sloped sheet + altered NIRF shelter",
+        "features": "outdoor sheltered seating in front"
+      },
+      "interior_type": "custom",
+      "status": "conflict_old_pdf",
+      "notes": "Combined direct block housing Main Canteen / Arusuvai Food Court + Gym; user noted current structure differs from older satellite.",
+      "pdf_references": [],
+      "evidence_images": [
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0001_students_having_meals_in.jpg",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0002_nss_volunteers_with_thei.jpg",
+        "01_website_infrastructure/mess_old_and_new_foodcourt/web_mess_old_and_0003_students_ordering_at_the.jpg",
+        "01_website_infrastructure/gym_and_sports/web_gym_and_spor_0001_yoga_1.jpg",
+        "01_website_infrastructure/gym_and_sports/web_gym_and_spor_0002_volley_ball.jpg",
+        "01_website_infrastructure/gym_and_sports/web_gym_and_spor_0003_indoor_games.jpg",
+        "04_user_inputs/sketches/source_citimages/Screenshot 2026-12-20 002717.png"
+      ],
+      "open_questions": [
+        "Current layout of G2 (Arusuvai + Gym) differs from older satellite photo \u2014 verify width/depth after reviewing PNG."
+      ]
+    },
+    {
+      "id": "AUD-OAT",
+      "name": "Open Air Theatre (OAT)",
+      "zone_category": "auditorium",
+      "zone_group": "zone5_6_ground_sports_and_back_gate",
+      "pixel_box_esri": [
+        1028,
+        530,
+        1068,
+        558
+      ],
+      "polygon_coords_m": [
+        [
+          84.96,
+          -20.24
+        ],
+        [
+          108.24,
+          -20.24
+        ],
+        [
+          108.24,
+          -36.43
+        ],
+        [
+          84.96,
+          -36.43
+        ],
+        [
+          84.96,
+          -20.24
+        ]
+      ],
+      "center_m": [
+        96.6,
+        -28.34
+      ],
+      "footprint_m": {
+        "width_x_m": 23.3,
+        "length_y_m": 16.2,
+        "area_sqm": 377.5
+      },
+      "floors": 1,
+      "height_m": 2.5,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "South",
+      "exterior_style": {
+        "wall_color": "grey concrete steps",
+        "roof_type": "open stepped amphitheater",
+        "features": "steps go down like a pool; Gym behind it"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Stepped amphitheater directly in front of Gym; tree nearby was removed.",
+      "pdf_references": [],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/Screenshot 2026-12-20 002519.png",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.15.jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "AUD-PRT",
+      "name": "Parthasarathy Auditorium (G3)",
+      "zone_category": "auditorium",
+      "zone_group": "zone5_6_ground_sports_and_back_gate",
+      "pixel_box_esri": [
+        1120,
+        495,
+        1225,
+        538
+      ],
+      "polygon_coords_m": [
+        [
+          138.5,
+          0.0
+        ],
+        [
+          199.6,
+          0.0
+        ],
+        [
+          199.6,
+          -24.87
+        ],
+        [
+          138.5,
+          -24.87
+        ],
+        [
+          138.5,
+          0.0
+        ]
+      ],
+      "center_m": [
+        169.05,
+        -12.43
+      ],
+      "footprint_m": {
+        "width_x_m": 61.1,
+        "length_y_m": 24.9,
+        "area_sqm": 1521.4
+      },
+      "floors": 1,
+      "height_m": 8.5,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "South",
+      "exterior_style": {
+        "wall_color": "cream/grey truss",
+        "roof_type": "long pitched metal truss",
+        "features": "water heater area for G5/G6 beside east edge; restroom + tower between G2/G3"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Long auditorium building north of basketball/volleyball courts.",
+      "pdf_references": [],
+      "evidence_images": [
+        "01_website_infrastructure/outer_campus_roads_temple_library_auditorium/web_outer_campus_0005_digital_library_resource.jpg",
+        "01_website_infrastructure/outer_campus_roads_temple_library_auditorium/web_outer_campus_0006_digital_library_resource.jpg",
+        "01_website_infrastructure/outer_campus_roads_temple_library_auditorium/web_outer_campus_0007_digital_library_resource.jpg",
+        "01_website_infrastructure/outer_campus_roads_temple_library_auditorium/web_outer_campus_0008_digital_library_resource.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.02.jpeg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.15.jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "SPT-G4",
+      "name": "Basketball & 2 Volleyball Courts (G4)",
+      "zone_category": "sports",
+      "zone_group": "zone5_6_ground_sports_and_back_gate",
+      "pixel_box_esri": [
+        1142,
+        542,
+        1236,
+        612
+      ],
+      "polygon_coords_m": [
+        [
+          151.3,
+          -27.18
+        ],
+        [
+          206.0,
+          -27.18
+        ],
+        [
+          206.0,
+          -67.66
+        ],
+        [
+          151.3,
+          -67.66
+        ],
+        [
+          151.3,
+          -27.18
+        ]
+      ],
+      "center_m": [
+        178.65,
+        -47.42
+      ],
+      "footprint_m": {
+        "width_x_m": 54.7,
+        "length_y_m": 40.5,
+        "area_sqm": 2215.3
+      },
+      "floors": 0,
+      "height_m": 0.0,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "South",
+      "exterior_style": {
+        "wall_color": "blue / red-blue acrylic",
+        "roof_type": "open fenced court",
+        "features": "entirely surrounded by chain-link fence"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "1 blue basketball court + 2 red/blue volleyball courts; surrounded by roads between G2-G4, G3-G4, G6-G4.",
+      "pdf_references": [],
+      "evidence_images": [
+        "01_website_infrastructure/gym_and_sports/web_gym_and_spor_0003_indoor_games.jpg",
+        "01_website_infrastructure/gym_and_sports/web_gym_and_spor_0004_foot_ball_ground.jpg",
+        "01_website_infrastructure/gym_and_sports/web_gym_and_spor_0005_flame_fitness_studio_2.jpg",
+        "01_website_infrastructure/gym_and_sports/web_gym_and_spor_0006_flame_fitness_studio_1.jpg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "H-VAI",
+      "name": "Vaigai Hostel (Boys \u2014 G5)",
+      "zone_category": "hostel",
+      "zone_group": "zone5_6_ground_sports_and_back_gate",
+      "pixel_box_esri": [
+        1240,
+        455,
+        1278,
+        512
+      ],
+      "polygon_coords_m": [
+        [
+          208.33,
+          23.13
+        ],
+        [
+          230.44,
+          23.13
+        ],
+        [
+          230.44,
+          -9.83
+        ],
+        [
+          208.33,
+          -9.83
+        ],
+        [
+          208.33,
+          23.13
+        ]
+      ],
+      "center_m": [
+        219.39,
+        6.65
+      ],
+      "footprint_m": {
+        "width_x_m": 22.1,
+        "length_y_m": 33.0,
+        "area_sqm": 729.3
+      },
+      "floors": 4,
+      "height_m": 12.4,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "South",
+      "exterior_style": {
+        "wall_color": "cream/white",
+        "roof_type": "flat slab",
+        "features": "3rd floor full AC; shared water heater beside G3"
+      },
+      "interior_type": "custom",
+      "status": "newly_added",
+      "notes": "Changed to Boys Hostel after 2025! 4 floors (G, 1, 2, 3 \u2014 3rd floor full AC).",
+      "pdf_references": [
+        {
+          "filename": "hostelrules_4e7c56cde2.pdf",
+          "title": "hostelrules_4e7c56cde2.pdf",
+          "pages": 1,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0003_03_hostel_5.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0004_04_smart_laundry_5.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0005_04_smart_laundry_4.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0006_04_smart_laundry_6.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.02.jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "H-THM",
+      "name": "Thamarabarani Hostel (Boys \u2014 G6)",
+      "zone_category": "hostel",
+      "zone_group": "zone5_6_ground_sports_and_back_gate",
+      "pixel_box_esri": [
+        1270,
+        558,
+        1306,
+        615
+      ],
+      "polygon_coords_m": [
+        [
+          225.79,
+          -36.43
+        ],
+        [
+          246.74,
+          -36.43
+        ],
+        [
+          246.74,
+          -69.4
+        ],
+        [
+          225.79,
+          -69.4
+        ],
+        [
+          225.79,
+          -36.43
+        ]
+      ],
+      "center_m": [
+        236.26,
+        -52.92
+      ],
+      "footprint_m": {
+        "width_x_m": 20.9,
+        "length_y_m": 33.0,
+        "area_sqm": 689.7
+      },
+      "floors": 4,
+      "height_m": 12.4,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "West",
+      "exterior_style": {
+        "wall_color": "cream/white",
+        "roof_type": "flat slab",
+        "features": "east of fenced sports courts"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Boys hostel east of G4 courts, north of Back Gate bus exit road. [PROVISIONAL 4F DEFAULT per grill_notes.md \u2014 confirm actual floor count]",
+      "pdf_references": [
+        {
+          "filename": "hostelrules_4e7c56cde2.pdf",
+          "title": "hostelrules_4e7c56cde2.pdf",
+          "pages": 1,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0006_04_smart_laundry_6.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0007_05_img_2359.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0008_05_solar_water_heater_5.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.02.jpeg"
+      ],
+      "open_questions": [
+        "Confirm floor count of Thamarabarani Hostel (G6) \u2014 currently estimated 4F / 12.4m."
+      ]
+    },
+    {
+      "id": "GATE-BCK",
+      "name": "Back Gate (One-Way Bus Exit)",
+      "zone_category": "gate",
+      "zone_group": "zone5_6_ground_sports_and_back_gate",
+      "pixel_box_esri": [
+        1288,
+        616,
+        1318,
+        632
+      ],
+      "polygon_coords_m": [
+        [
+          236.26,
+          -69.98
+        ],
+        [
+          253.72,
+          -69.98
+        ],
+        [
+          253.72,
+          -79.23
+        ],
+        [
+          236.26,
+          -79.23
+        ],
+        [
+          236.26,
+          -69.98
+        ]
+      ],
+      "center_m": [
+        244.99,
+        -74.6
+      ],
+      "footprint_m": {
+        "width_x_m": 17.5,
+        "length_y_m": 9.3,
+        "area_sqm": 162.8
+      },
+      "floors": 1,
+      "height_m": 4.2,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "East",
+      "exterior_style": {
+        "wall_color": "grey metal",
+        "roof_type": "open barrier gate",
+        "features": "bus exit road between G6 & G7"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "One-way exit specifically for college buses leaving past the Ground.",
+      "pdf_references": [],
+      "evidence_images": [
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-19 at 23.31.32 (1).jpeg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.15.jpeg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "H-PAL",
+      "name": "Palar Hostel (Girls \u2014 G7)",
+      "zone_category": "hostel",
+      "zone_group": "zone5_6_ground_sports_and_back_gate",
+      "pixel_box_esri": [
+        1298,
+        632,
+        1335,
+        725
+      ],
+      "polygon_coords_m": [
+        [
+          242.08,
+          -79.23
+        ],
+        [
+          263.61,
+          -79.23
+        ],
+        [
+          263.61,
+          -133.01
+        ],
+        [
+          242.08,
+          -133.01
+        ],
+        [
+          242.08,
+          -79.23
+        ]
+      ],
+      "center_m": [
+        252.85,
+        -106.12
+      ],
+      "footprint_m": {
+        "width_x_m": 21.5,
+        "length_y_m": 53.8,
+        "area_sqm": 1156.7
+      },
+      "floors": 4,
+      "height_m": 12.4,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "West",
+      "exterior_style": {
+        "wall_color": "white",
+        "roof_type": "flat slab",
+        "features": "white buildings south of Back Gate road"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "Girls hostel south/east of Back Gate road. [PROVISIONAL 4F DEFAULT per grill_notes.md \u2014 confirm actual floor count]",
+      "pdf_references": [
+        {
+          "filename": "hostelrules_4e7c56cde2.pdf",
+          "title": "hostelrules_4e7c56cde2.pdf",
+          "pages": 1,
+          "status": "pdf_baseline"
+        }
+      ],
+      "evidence_images": [
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0001_02_hostel_3.jpg",
+        "01_website_infrastructure/hostels_boys_girls_international/web_hostels_boys_0002_01_hostel_building_2_1.jpg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.02.jpeg",
+        "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-20 at 00.43.15.jpeg"
+      ],
+      "open_questions": [
+        "Confirm floor count of Palar Hostel (G7) \u2014 currently estimated 4F / 12.4m."
+      ]
+    },
+    {
+      "id": "LAB-ADD",
+      "name": "Additive Manufacturing Lab (Blue Shed 1)",
+      "zone_category": "mechanical_lab",
+      "zone_group": "zone5_6_ground_sports_and_back_gate",
+      "pixel_box_esri": [
+        1268,
+        642,
+        1292,
+        672
+      ],
+      "polygon_coords_m": [
+        [
+          224.63,
+          -85.01
+        ],
+        [
+          238.59,
+          -85.01
+        ],
+        [
+          238.59,
+          -102.36
+        ],
+        [
+          224.63,
+          -102.36
+        ],
+        [
+          224.63,
+          -85.01
+        ]
+      ],
+      "center_m": [
+        231.61,
+        -93.69
+      ],
+      "footprint_m": {
+        "width_x_m": 14.0,
+        "length_y_m": 17.3,
+        "area_sqm": 242.2
+      },
+      "floors": 1,
+      "height_m": 5.2,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "West",
+      "exterior_style": {
+        "wall_color": "blue metal sheet",
+        "roof_type": "industrial shed",
+        "features": "separate from Old Mess"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "1st blue shed near G7. Strictly separate mechanical/manufacturing zone (never stacked over Old Mess).",
+      "pdf_references": [],
+      "evidence_images": [
+        "01_website_infrastructure/laboratories_mechanical_separate/web_laboratories_0001_laboratories.jpg",
+        "01_website_infrastructure/laboratories_mechanical_separate/web_laboratories_0002_laboratories.jpg",
+        "01_website_infrastructure/laboratories_mechanical_separate/web_laboratories_0003_laboratories.jpg",
+        "01_website_infrastructure/laboratories_mechanical_separate/web_laboratories_0004_rows_of_lathes_and_bench.jpg"
+      ],
+      "open_questions": []
+    },
+    {
+      "id": "LAB-BAJA",
+      "name": "Baja Lab (Blue Shed 2)",
+      "zone_category": "mechanical_lab",
+      "zone_group": "zone5_6_ground_sports_and_back_gate",
+      "pixel_box_esri": [
+        1268,
+        678,
+        1292,
+        708
+      ],
+      "polygon_coords_m": [
+        [
+          224.63,
+          -105.83
+        ],
+        [
+          238.59,
+          -105.83
+        ],
+        [
+          238.59,
+          -123.18
+        ],
+        [
+          224.63,
+          -123.18
+        ],
+        [
+          224.63,
+          -105.83
+        ]
+      ],
+      "center_m": [
+        231.61,
+        -114.51
+      ],
+      "footprint_m": {
+        "width_x_m": 14.0,
+        "length_y_m": 17.3,
+        "area_sqm": 242.2
+      },
+      "floors": 1,
+      "height_m": 5.2,
+      "stacked_over": null,
+      "stacked_layers": [],
+      "entrance_side": "West",
+      "exterior_style": {
+        "wall_color": "blue metal sheet",
+        "roof_type": "industrial shed",
+        "features": "separate from Old Mess"
+      },
+      "interior_type": "custom",
+      "status": "verified",
+      "notes": "2nd blue shed near G7 (SAE Baja Lab). Strictly separate mechanical zone (never stacked over Old Mess).",
+      "pdf_references": [],
+      "evidence_images": [
+        "01_website_infrastructure/laboratories_mechanical_separate/web_laboratories_0003_laboratories.jpg",
+        "01_website_infrastructure/laboratories_mechanical_separate/web_laboratories_0004_rows_of_lathes_and_bench.jpg",
+        "01_website_infrastructure/laboratories_mechanical_separate/web_laboratories_0005_shaping_and_milling_mach.jpg",
+        "01_website_infrastructure/laboratories_mechanical_separate/web_laboratories_0006_pump_and_turbine_test_ri.jpg"
+      ],
+      "open_questions": []
+    }
+  ],
+  "roads": [
+    {
+      "id": "RD-SH113",
+      "name": "Kundrathur\u2013Sriperumbudur Rd (SH 113)",
+      "type": "highway",
+      "points_m": [
+        [
+          -396.88,
+          -187.95
+        ],
+        [
+          -233.94,
+          -133.01
+        ],
+        [
+          -115.0,
+          -68.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          52.0,
+          27.5
+        ],
+        [
+          110.0,
+          56.0
+        ],
+        [
+          174.0,
+          86.5
+        ],
+        [
+          260.0,
+          129.0
+        ],
+        [
+          388.73,
+          202.41
+        ]
+      ],
+      "width_m": 10.0
+    },
+    {
+      "id": "RD-MAIN",
+      "name": "Main Gate \u2192 Fountain \u2192 Main Block Road",
+      "type": "main_road",
+      "points_m": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          16.29,
+          -40.48
+        ],
+        [
+          19.79,
+          -73.45
+        ],
+        [
+          31.42,
+          -98.31
+        ]
+      ],
+      "width_m": 6.5
+    },
+    {
+      "id": "RD-JUNCTION",
+      "name": "Main Axis \u2192 Tea Time Junction \u2192 Zone A/B",
+      "type": "internal_road",
+      "points_m": [
+        [
+          19.79,
+          -73.45
+        ],
+        [
+          -30.26,
+          -106.99
+        ],
+        [
+          -37.24,
+          -157.88
+        ],
+        [
+          -79.72,
+          -161.93
+        ],
+        [
+          -167.01,
+          -161.93
+        ]
+      ],
+      "width_m": 5.5
+    },
+    {
+      "id": "RD-COVERED",
+      "name": "Covered Walkway (C \u2194 D/E/F)",
+      "type": "walkway",
+      "points_m": [
+        [
+          -37.24,
+          -168.29
+        ],
+        [
+          30.84,
+          -170.6
+        ],
+        [
+          83.22,
+          -169.45
+        ]
+      ],
+      "width_m": 3.6
+    },
+    {
+      "id": "RD-BUS-EXIT",
+      "name": "South Bus Queue \u2192 Ground Turn \u2192 Back Gate Exit",
+      "type": "bus_route",
+      "points_m": [
+        [
+          -123.36,
+          -272.5
+        ],
+        [
+          -60.0,
+          -266.0
+        ],
+        [
+          -15.71,
+          -259.5
+        ],
+        [
+          33.75,
+          -250.5
+        ],
+        [
+          76.0,
+          -242.5
+        ],
+        [
+          92.0,
+          -236.5
+        ],
+        [
+          161.77,
+          -206.5
+        ],
+        [
+          218.5,
+          -182.0
+        ],
+        [
+          221.0,
+          -173.5
+        ],
+        [
+          221.0,
+          -78.5
+        ],
+        [
+          228.0,
+          -74.6
+        ],
+        [
+          247.89,
+          -74.6
+        ],
+        [
+          313.06,
+          -72.29
+        ]
+      ],
+      "width_m": 5.6
+    },
+    {
+      "id": "RD-NE-COURTS",
+      "name": "Sports Courts & Hostels Loop (G2\u2013G4\u2013G6)",
+      "type": "internal_road",
+      "points_m": [
+        [
+          83.22,
+          -73.45
+        ],
+        [
+          150.14,
+          -72.29
+        ],
+        [
+          215.31,
+          -72.29
+        ],
+        [
+          222.88,
+          -23.13
+        ],
+        [
+          147.23,
+          -26.02
+        ]
+      ],
+      "width_m": 4.8
+    },
+    {
+      "id": "RD-WEST-EXIT",
+      "name": "West Service Road (Hostels \u2194 KUKA/Fronius)",
+      "type": "internal_road",
+      "points_m": [
+        [
+          -208.33,
+          -104.1
+        ],
+        [
+          -207.17,
+          -222.65
+        ],
+        [
+          -204.84,
+          -341.21
+        ]
+      ],
+      "width_m": 4.8
+    }
+  ],
+  "locked_at_utc": "2026-12-25T16:07:40.883165+00:00",
+  "provisional_floor_counts": {
+    "H-POD-B": {
+      "name": "Podhigai Boys Hostel (Zone D)",
+      "default_floors": 4,
+      "source": "grill_notes.md"
+    },
+    "H-POD-G": {
+      "name": "Podhigai Girls Hostel (Zone F)",
+      "default_floors": 4,
+      "source": "grill_notes.md"
+    },
+    "H-THM": {
+      "name": "Thamarabarani Hostel (Boys \u2014 G6)",
+      "default_floors": 4,
+      "source": "grill_notes.md"
+    },
+    "H-PAL": {
+      "name": "Palar Hostel (Girls \u2014 G7)",
+      "default_floors": 4,
+      "source": "grill_notes.md"
+    }
+  },
+  "bus_identification_map": {
+    "source_image": "04_user_inputs/sketches/source_citimages/WhatsApp Image 2026-12-19 at 23.31.32 (1).jpeg",
+    "map_date": "2026-12-16 (Wednesday)",
+    "yard_populated_slots_count": 30,
+    "yard_bus_numbers_sample": [
+      60,
+      46,
+      66,
+      65,
+      47,
+      48,
+      116,
+      98,
+      52,
+      63,
+      33,
+      78,
+      59,
+      57,
+      91,
+      114,
+      100,
+      105,
+      17,
+      118,
+      13,
+      92,
+      76,
+      106,
+      112,
+      117,
+      108,
+      30,
+      102,
+      93,
+      89,
+      104,
+      90
+    ],
+    "building_label_mappings": {
+      "ILP BLOCK": "Zone E building (MESS-OLD stacked complex, between Boys Hostel and Girls Hostel)",
+      "C2C": "Adjacent to APORVA (CAN-APR) facing the CIT Ground",
+      "BOYS HOSTEL": "Podhigai Boys Hostel (H-POD-B, Zone D)",
+      "GIRLS HOSTEL": "Podhigai Girls Hostel (H-POD-G, Zone F)",
+      "NEW BLOBK": "Typo on source map for New Academic Block (ACA-ABCD / adjacent eastern wing)"
+    },
+    "south_of_ground_to_back_gate": {
+      "count": 6,
+      "bus_numbers": [
+        12,
+        29,
+        18,
+        27,
+        95,
+        22
+      ],
+      "exit_gate": "GATE-BCK (between G6 Thamarabarani Hostel and G7 Palar Hostel)"
+    },
+    "inner_xerox_hc_temple_main_track": {
+      "count": 18,
+      "bus_numbers": [
+        14,
+        71,
+        58,
+        28,
+        6,
+        19,
+        31,
+        2,
+        68,
+        94,
+        23,
+        82,
+        73,
+        9,
+        3,
+        4,
+        8,
+        72
+      ],
+      "route_sequence": [
+        "XEROX SHOP",
+        "HC",
+        "TEMPLE",
+        "MAIN ENTRANCE"
+      ]
+    },
+    "top_citar_to_g4_row": {
+      "count": 9,
+      "bus_numbers": [
+        99,
+        50,
+        45,
+        44,
+        43,
+        42,
+        41,
+        40,
+        39
+      ]
+    }
+  }
+}

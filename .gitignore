@@ -1,0 +1,41 @@
+# Secrets & Environment Variables (NEVER commit real keys!)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Blender backups & temp renders
+*.blend1
+*.blend2
+*.blend@
+*.tmp
+*.log
+
+# Heavy intermediate render caches & uncompressed audio/HDRI
+**/walk_frames/
+**/cine_shots/
+**/cine_verify/
+**/*.wav
+**/*.exr
+**/*.hdr
+_bench.*
+_inspect_*
+_extract_*
+_super_*
+_make_30s.py
+_run_cine_blender.py
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

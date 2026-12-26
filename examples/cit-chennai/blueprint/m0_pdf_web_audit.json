@@ -1,0 +1,448 @@
+{
+  "generated_at_utc": "2026-12-26T04:31:41.430958+00:00",
+  "sources": {
+    "website_catalog": "D:\\downloads in D\\CIT_3D_CAMPUS-RESTART\\Anti Gravity\\01_website_infrastructure\\website_infrastructure_catalog.json",
+    "official_pdf_baseline": "D:\\downloads in D\\CIT_3D_CAMPUS-RESTART\\Anti Gravity\\03_downloads_and_pdfs\\parsed_json\\official_pdf_baseline.json",
+    "raw_pdfs_dir": "D:\\downloads in D\\CIT_3D_CAMPUS-RESTART\\Anti Gravity\\03_downloads_and_pdfs\\raw_pdfs"
+  },
+  "counts": {
+    "website_pages_crawled": 74,
+    "website_images_downloaded": 147,
+    "strapi_pdfs_discovered": 94,
+    "baseline_pdfs_parsed": 37,
+    "local_raw_pdfs_count": 37,
+    "baseline_total_pages": 934
+  },
+  "verified_room_dimensions": {
+    "main_block_ict_classrooms": {
+      "count": 49,
+      "area_sqm_each": 66.0,
+      "approx_dims_m": [
+        8.2,
+        8.0
+      ],
+      "source": "citchennai.edu.in ICT-Enabled Classrooms / Seminar Halls"
+    },
+    "seminar_halls": [
+      {
+        "name": "Kavery Hall",
+        "location": "ACA-M Ground Floor",
+        "area_sqm": 312.0,
+        "dims_m": [
+          19.5,
+          16.0
+        ]
+      },
+      {
+        "name": "Pennai Hall",
+        "location": "ACA-M 1st Floor",
+        "area_sqm": 132.0,
+        "dims_m": [
+          12.0,
+          11.0
+        ]
+      },
+      {
+        "name": "Bharani Hall",
+        "location": "ACA-M 1st Floor",
+        "area_sqm": 106.0,
+        "dims_m": [
+          11.0,
+          9.6
+        ]
+      }
+    ],
+    "auditoriums": [
+      {
+        "name": "Shri Parthasarathy Auditorium",
+        "id": "AUD-PRT",
+        "area_sqft": 12000,
+        "seats": 1500
+      },
+      {
+        "name": "Mini Auditorium / Kaveri Annex",
+        "id": "AUD-PRT-ANNEX",
+        "seats": 400
+      }
+    ],
+    "central_library": {
+      "id": "LIB-01",
+      "area_sqm": 700.0,
+      "seats": 150,
+      "books": "15000+"
+    },
+    "flame_fitness_studio": {
+      "id": "GYM-G2",
+      "area_sqft": 2128
+    },
+    "recent_2025_2026_additions": [
+      "APJ Abdul Kalam Innovative Learning Program (ILP) Centre (MESS-OLD 3F)",
+      "CIT-HCL Centre of Excellence in Embedded & Imaging Technology (ACA-ABCD)",
+      "AI Centre & Taiwan Education Centre / TECC (ACA-ABCD)",
+      "CIT-Kaynes Semiconductor CoE (ACA-ABCD)",
+      "Operational 3F New Mess Hall & Gym (MESS-NEW)",
+      "Vaigai Hostel G5 converted to Boys Hostel post-2025 (3F AC)"
+    ],
+    "vignan_reconciliation": "No campus hostel is officially named 'Vignan Hostel' in CIT records or crawled pages; the 7 verified hostels are Bhavani, Amaravathi, Podhigai Boys, Podhigai Girls, Vaigai (G5), Thamarabarani (G6), and Palar (G7)."
+  },
+  "web_dimension_hits": [
+    {
+      "url": "https://www.citchennai.edu.in/infrastructure/auditorium",
+      "title": "Auditorium",
+      "category": "outer_campus_roads_temple_library_auditorium",
+      "highlights": [
+        "Parthasarathy Auditorium A well lit and built “ Shri.",
+        "Parthasarathy Auditorium ” having a seating capacity of 1,500 in 12000 sqft area has been dedicated to the students by our Hon’ble Chairman on 11th September, 2015.",
+        "Mini Auditorium and seminar Hall A fully air conditioned Mini Auditorium having a seating capacity of 400 is ideal for a seminar or conference or Video Conference."
+      ]
+    },
+    {
+      "url": "https://www.citchennai.edu.in/infrastructure/ict",
+      "title": "ICT",
+      "category": "ict_blocks_1_2_3_above_old_mess",
+      "highlights": [
+        "Internet access is available from more than 1,500 computers across the campus."
+      ]
+    },
+    {
+      "url": "https://www.citchennai.edu.in/infrastructure/ict/ict-enabled-classrooms",
+      "title": "ICT-Enabled Classrooms / Seminar Halls",
+      "category": "ict_blocks_1_2_3_above_old_mess",
+      "highlights": [
+        "ICT-Enabled Classrooms and Seminar Halls ICT-Enabled Classrooms / Seminar Halls 52 ICT-enabled rooms in the Main Block 49 Classrooms of 66 sq. m.",
+        "each, across three floors 3 Seminar halls, from 106 to 312 sq. m.",
+        "LCD Projector In all 52 classrooms and seminar halls Audio System In all 52 classrooms and seminar halls LAN / Wi-Fi In all 52 classrooms and seminar halls Seminar Hall I Kavery Hall Ground Floor, Main Block 312 sq. m.",
+        "LCD Projector Audio System LAN / Wi-Fi Seminar Hall II Pennai Hall First Floor, Main Block 132 sq. m.",
+        "LCD Projector Audio System LAN / Wi-Fi Seminar Hall III Bharani Hall First Floor, Main Block 106 sq. m."
+      ]
+    },
+    {
+      "url": "https://www.citchennai.edu.in/infrastructure/ict/internet-computing-facilities",
+      "title": "Internet & Computing Facilities",
+      "category": "ict_blocks_1_2_3_above_old_mess",
+      "highlights": [
+        "The internet can be accessed from more than 1,200 computers."
+      ]
+    },
+    {
+      "url": "https://www.citchennai.edu.in/infrastructure/library",
+      "title": "Library",
+      "category": "outer_campus_roads_temple_library_auditorium",
+      "highlights": [
+        "Chennai Institute of Technology stocks over 15000 books and study materials for the students’ benefit."
+      ]
+    },
+    {
+      "url": "https://www.citchennai.edu.in/infrastructure/sports",
+      "title": "Sports",
+      "category": "gym_and_sports",
+      "highlights": [
+        "Two Auditoriums are available in our College Campus; the cultural events are conducted in Parthasarathy Auditorium with a seating capacity of 2000 and Kavery auditorium with a seating capacity of 300."
+      ]
+    },
+    {
+      "url": "https://www.citchennai.edu.in/campus-life/flame-fitness-gym",
+      "title": "Flame Fitness Studio - Gym",
+      "category": "gym_and_sports",
+      "highlights": [
+        "Flame Fitness Gym — Chennai Institute of Technology Flame Fitness Studio - Gym Gym to Keep Fit and Healthy Physical well-being is the foundation of being best at home and at work.",
+        "The mission of our Flame Fitness Studio is to create a healthy environment that engages students, staff and community members in the pursuit of health and physical fitness."
+      ]
+    },
+    {
+      "url": "https://www.citchennai.edu.in/center-of-excellence",
+      "title": "Centre of Excellence",
+      "category": "centres_of_excellence",
+      "highlights": [
+        "Center for Defense and Space Research Read More about Center for Defense and Space Research Center for Defense and Space Research HCL Center for Embedded and Imaging Technology Read More about HCL Center for Embedded and Imaging Technology HCL Center for Embedded and Imaging Technology MHRD Institution’s Innovation Council Ministry of Education (MoE), Govt.",
+        "KUKA Center for Industrial Robotics This collaborative effort of CIT-CHENNAI & KUKA has the main objective to encourage young professionals to take up this cross disciplinary field as a career of their choice and acquaint them with latest technological developments in the field of Industrial Robotics.",
+        "Read More about KUKA Center for Industrial Robotics KUKA Center for Industrial Robotics This collaborative effort of CIT-CHENNAI & KUKA has the main objective to encourage young professionals to take up this cross disciplinary field as a career of their choice and acquaint them with latest technological developments in the field of Industrial Robotics."
+      ]
+    },
+    {
+      "url": "https://www.citchennai.edu.in/center-of-excellence/coe-cisco",
+      "title": "Cisco Networking Academy",
+      "category": "centres_of_excellence",
+      "highlights": [
+        "Abdul Kalam Innovative Learning Program Center, Chennai Institute of Technology Campus, in September 2017, and has been offering regular CCNA certification classes since then."
+      ]
+    },
+    {
+      "url": "https://www.citchennai.edu.in/center-of-excellence/coe-industrial-automation",
+      "title": "Centre for Industrial Automation",
+      "category": "centres_of_excellence",
+      "highlights": [
+        "Centre of Excellence for Industrial Automation - Chennai Institute of Technology Centre for Industrial Automation Industrial Robotics centre set up in collaboration with KUKA, Germany Houses the KUKA KR 16 articulated arm.",
+        "Tianjin University Industrial Robotics Training with KUKA This Centre of Excellence was set up in collaboration with KUKA, Germany, in 2014.",
+        "It houses one of KUKA’s best articulated arms, the KR 16, on which students are taught to simulate and program the robot to perform stipulated tasks."
+      ]
+    },
+    {
+      "url": "https://www.citchennai.edu.in/center-of-excellence/coe-kuka-robotics",
+      "title": "KUKA Centre for Industrial Robotics",
+      "category": "centres_of_excellence",
+      "highlights": [
+        "KUKA Centre for Industrial Robotics About the KUKA Centre This collaborative effort of Chennai Institute of Technology and KUKA has the main objective of encouraging young professionals to take up this cross-disciplinary field as a career of their choice, and acquainting them with the latest technological developments in the field of industrial robotics.",
+        "Engineering graduates All engineering disciplines Industry-ready training Applied robotics research KUKA KR 16 Training Cell The centre is equipped with a standard training cell comprising a KUKA KR 16 industrial robot with the required auxiliary equipment."
+      ]
+    }
+  ],
+  "local_pdf_scan": [
+    {
+      "filename": "1_1_3_8385d10634.pdf",
+      "pages": 1,
+      "sample_facts": []
+    },
+    {
+      "filename": "1_1_pdf_7f3eaa987e.pdf",
+      "pages": 53,
+      "sample_facts": []
+    },
+    {
+      "filename": "1_2_1_certificate_merged_c83e4c60d3.pdf",
+      "pages": 32,
+      "sample_facts": []
+    },
+    {
+      "filename": "1_2_2_main_e815beda88.pdf",
+      "pages": 10,
+      "sample_facts": [
+        "KUKA Robotics",
+        "KUKA Robo Programming"
+      ]
+    },
+    {
+      "filename": "1_2_3_Front_Page_017a5916c7.pdf",
+      "pages": 2,
+      "sample_facts": []
+    },
+    {
+      "filename": "1_2_Index_9bea911e0e.pdf",
+      "pages": 7,
+      "sample_facts": []
+    },
+    {
+      "filename": "2_1_Index_8899d42354.pdf",
+      "pages": 3,
+      "sample_facts": []
+    },
+    {
+      "filename": "2_2_Number_of_seats_earmarked_for_reserved_category_a8f044bfcd.pdf",
+      "pages": 6,
+      "sample_facts": []
+    },
+    {
+      "filename": "2_3_Index_194b6bc04e.pdf",
+      "pages": 2,
+      "sample_facts": []
+    },
+    {
+      "filename": "3_1_Number_of_full_time_teachers_year_wise_dd566b6236.pdf",
+      "pages": 32,
+      "sample_facts": []
+    },
+    {
+      "filename": "3_2_sanctioned_post_feb467c400.pdf",
+      "pages": 5,
+      "sample_facts": []
+    },
+    {
+      "filename": "4_1_3_ICT_Enabled_Facilities_6520ccf740.pdf",
+      "pages": 54,
+      "sample_facts": [
+        "Percentage of classrooms and seminar halls with ICT enabled facilities such",
+        "Facilities for ICT enabled Classrooms",
+        "Facilities for ICT enabled Seminar Halls",
+        "3 Facilities for ICT enabled Classrooms",
+        "F1 Classroom outside view (Smart Class with Smart Board)",
+        "F1 Classroom inside view (Smart Class with Smart Board)"
+      ]
+    },
+    {
+      "filename": "4_1_4_Expenditure_for_Infrastructure_Augumentation_f097706908.pdf",
+      "pages": 8,
+      "sample_facts": []
+    },
+    {
+      "filename": "4_1_8e1a597d4b.pdf",
+      "pages": 56,
+      "sample_facts": [
+        "Total number of classrooms and seminar halls",
+        "List of Number of Classrooms and Seminar Halls",
+        "Geo tagged photos of Classrooms",
+        "Geo tagged photos of Seminar Halls",
+        "of classrooms/Seminar Hall with LCD /",
+        "classrooms/Seminar Hall with LCD /"
+      ]
+    },
+    {
+      "filename": "4_2_4_Usage_of_Library_dee81fa505.pdf",
+      "pages": 27,
+      "sample_facts": [
+        "Percentage per day usage of library by teachers and students (foot falls and login",
+        "E-copy of library usage per day by teachers and students",
+        "Method of computing per day usage of library",
+        "4 USAGE OF LIBRARY"
+      ]
+    },
+    {
+      "filename": "4_2_Extended_Profile_Total_Expenditure_Excluding_Salary_5ae24d96de.pdf",
+      "pages": 8,
+      "sample_facts": []
+    },
+    {
+      "filename": "4_3_2_Student_Computer_Ratio_1495204847.pdf",
+      "pages": 26,
+      "sample_facts": []
+    },
+    {
+      "filename": "4_3_Extended_Profile_3261d5881f.pdf",
+      "pages": 24,
+      "sample_facts": []
+    },
+    {
+      "filename": "7_1_5_Green_campus_initiatives_08cb67a864.pdf",
+      "pages": 8,
+      "sample_facts": []
+    },
+    {
+      "filename": "AICTE_Handbook_1_cd60ff98f2.pdf",
+      "pages": 315,
+      "sample_facts": [
+        "Norms for Books, Library facilities, Computer, Software, Internet, Printers",
+        "Developing Library Network",
+        "National Digital library of India",
+        "Hostel for SC/ ST Students"
+      ]
+    },
+    {
+      "filename": "Audit_St_23_24_Signed_b4b6b767c2.pdf",
+      "pages": 1,
+      "sample_facts": []
+    },
+    {
+      "filename": "Audited_Financials_FY_2025_26_ab0f75ff77.pdf",
+      "pages": 1,
+      "sample_facts": []
+    },
+    {
+      "filename": "Auditor_Statement_2024_25_4a0f3b2fc2.pdf",
+      "pages": 1,
+      "sample_facts": []
+    },
+    {
+      "filename": "CHENNAI_INSTITUTE_OF_TECHNOLOGY_Engineering_e6ac8050c9.pdf",
+      "pages": 19,
+      "sample_facts": [
+        "Library ( Books, Journals and e-Resources only)",
+        "classrooms, seminar hall, conference hall , library, Lab, Engg",
+        "other running expenditures(excluding maintenance of hostels",
+        "MS R BHAVANI"
+      ]
+    },
+    {
+      "filename": "CHENNAI_INSTITUTE_OF_TECHNOLOGY_INNOVATION_af2d7346d0.pdf",
+      "pages": 48,
+      "sample_facts": [
+        "AI-Powered Classroom Management Create AI tools for real-",
+        "time classroom monitoring that track student engagement and",
+        "language, addressing language barriers in global classrooms"
+      ]
+    },
+    {
+      "filename": "CHENNAI_INSTITUTE_OF_TECHNOLOGY_OVERALL_972ed53b4a.pdf",
+      "pages": 20,
+      "sample_facts": [
+        "other running expenditures(excluding maintenance of hostels",
+        "MS R BHAVANI"
+      ]
+    },
+    {
+      "filename": "CHENNAI_INSTITUTE_OF_TECHNOLOGY_SDG_81b64b6a6f.pdf",
+      "pages": 20,
+      "sample_facts": [
+        "Total Built-up Area (Sq. ft",
+        "RWH Connected Area (Sq.ft",
+        "Total Rooftop Area (Sq.ft",
+        "MS R BHAVANI"
+      ]
+    },
+    {
+      "filename": "CIT_Admission_Brochure_2026_19097d8ab8.pdf",
+      "pages": 8,
+      "sample_facts": []
+    },
+    {
+      "filename": "CIT_International_Brochure_2026_57011ce546.pdf",
+      "pages": 8,
+      "sample_facts": []
+    },
+    {
+      "filename": "CIT_NIRF_overall_0e139eadcf.pdf",
+      "pages": 16,
+      "sample_facts": [
+        "other running expenditures(excluding maintenance of hostels",
+        "MS R BHAVANI"
+      ]
+    },
+    {
+      "filename": "HR_Policy_2025_3dc9de6e4c.pdf",
+      "pages": 95,
+      "sample_facts": [
+        "Hostel Rules",
+        " During the library hour of a class the faculty –in- charge should keep the students in",
+        "Library deputies and Staff",
+        "rounds to all the buildings & hostel",
+        "Alumni day, Sports day, Hostel day and Parents meeting etc",
+        "Librarian / Library In-charge"
+      ]
+    },
+    {
+      "filename": "RTI_acc92f8d42.pdf",
+      "pages": 2,
+      "sample_facts": []
+    },
+    {
+      "filename": "SCST_Scholarship_Application_Fresh_db30dead45.pdf",
+      "pages": 6,
+      "sample_facts": []
+    },
+    {
+      "filename": "SCST_Scholarship_Form_Renewal_2c15a2f082.pdf",
+      "pages": 2,
+      "sample_facts": []
+    },
+    {
+      "filename": "STRATEGIC_PLAN_2026_2030_1efd147901.pdf",
+      "pages": 4,
+      "sample_facts": [
+        "➢ Establishing Modern smart classrooms, hybrid learning studios,",
+        "• 24×7 library with digital access"
+      ]
+    },
+    {
+      "filename": "hostelrules_4e7c56cde2.pdf",
+      "pages": 1,
+      "sample_facts": [
+        "Hostel Rules",
+        "hostel premises including the dining hall",
+        "Students should maintain the rooms and hostel premises as neat and clean",
+        "permitted enter in to the hostel",
+        "Don’t entertain any day-scholar students entering into the hostel for any purpose",
+        "Don’t bring any outside food inside the hostel premises"
+      ]
+    },
+    {
+      "filename": "studentrules_76f95eb898.pdf",
+      "pages": 3,
+      "sample_facts": [
+        "Expelled from the Institution and Banned from the Mess / Hostel",
+        "Library Rules",
+        " Each student is allowed to draw Four books from library",
+        "library facility and borrowing books",
+        "taken out from the library on loan",
+        "Library working hours : Mon day to Sat days : 8"
+      ]
+    }
+  ]
+}
