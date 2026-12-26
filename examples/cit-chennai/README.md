@@ -1,4 +1,6 @@
-# Worked Example: Chennai Institute of Technology (CIT Chennai)
+# Example Project: Chennai Institute of Technology (CIT Chennai)
+
+> **This is an example only.** The main product is the general-purpose MAKE-IT-TO-3D core at the repository root. CIT-specific assets, coordinates and modelling scripts demonstrate one application of that core; they are not the product's default project or architecture.
 
 This directory contains the complete real-world showcase of **MAKE-IT-TO-3D**, modeling **Chennai Institute of Technology (Sarathy Nagar, Kundrathur, Chennai)** from multi-source public photos, Esri World Imagery (zoom 18), official website/PDF specs, hand sketches, and **25 user-annotated satellite regions**.
 

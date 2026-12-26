@@ -39,3 +39,6 @@ _run_cine_blender.py
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# User-generated location projects (potentially large 3D assets)
+/projects/
