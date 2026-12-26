@@ -186,7 +186,7 @@ def discover_commons_images(place_name: str, limit: int = 12) -> list[dict[str, 
         try:
             payload = request_json(COMMONS_API, params=params, timeout=30)
         except Exception as exc:
-            return {"discovery_error": str(exc), "query": place_name}
+            return [{"discovery_error": str(exc), "query": place_name}]
         pages = payload.get("query", {}).get("pages", {})
         results: list[dict[str, Any]] = []
         for page in pages.values():
@@ -322,8 +322,11 @@ def run_project(place_name: str, output_dir: Path, radius_m: float,
     print(f"      Found {len(buildings)} buildings and {len(roads)} road segments")
 
     print("[3/5] Discovering public architectural image references")
-    commons = discover_commons_images(display_name)
-    commons = [item for item in commons if item.get("image_url")]
+    commons_results = discover_commons_images(display_name)
+    if isinstance(commons_results, dict):
+        commons_results = [commons_results]
+    commons = [item for item in commons_results if item.get("image_url")]
+    commons_errors = [item for item in commons_results if item.get("discovery_error")]
     print(f"      Found {len(commons)} Wikimedia Commons image references")
 
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -347,14 +350,17 @@ def run_project(place_name: str, output_dir: Path, radius_m: float,
         "selected_candidate_index": candidate_index, "selected_place": selected,
         "sources": [
             {"name": "Nominatim", "url": NOMINATIM_URL, "purpose": "Geocoding",
+             "usage_policy": "https://operations.osmfoundation.org/policies/nominatim/",
              "license": "OpenStreetMap data; ODbL"},
             {"name": "Overpass API", "endpoints": list(OVERPASS_ENDPOINTS),
+             "usage_guidance": "https://wiki.openstreetmap.org/wiki/Overpass_API",
              "purpose": "Building footprints and road geometry",
              "license": "© OpenStreetMap contributors; ODbL"},
             {"name": "Wikimedia Commons", "url": COMMONS_API,
              "purpose": "Discover public reference image candidates; see per-image license metadata"},
         ],
-        "wikimedia_commons_images": commons, "user_provided_references": user_refs,
+        "wikimedia_commons_images": commons, "wikimedia_discovery_errors": commons_errors,
+        "user_provided_references": user_refs,
         "counts": {"buildings": len(buildings), "roads": len(roads),
                    "commons_images": len(commons), "user_files": len(user_refs)},
         "limitations": [
