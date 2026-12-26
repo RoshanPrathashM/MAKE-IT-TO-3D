@@ -64,6 +64,21 @@ BLENDER_EXECUTABLE can be set instead of passing the --blender argument.
   copyright, privacy, robots rules, and rate limits. This prototype makes a small
   number of on-demand requests; it is not designed for bulk harvesting.
 
+
+### Public-service limits
+
+The public Nominatim endpoint has a maximum of one request per second per
+application, requires an identifiable User-Agent, and asks applications to cache
+results and display attribution. This CLI caches geocoding responses locally and
+throttles live requests. Read the [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/)
+before using it.
+
+Public Overpass instances are shared infrastructure, not an unlimited backend for a
+multi-user commercial product. This prototype caches its small, one-off area query
+and stops rather than immediately retrying after HTTP 429. For a deployed service,
+use a suitable managed data provider or your own OSM extract/Overpass deployment,
+and keep the data-provider adapter replaceable.
+
 ## Accuracy and current limits
 
 This is intentionally a **starting model**, not a photogrammetry reconstruction or
