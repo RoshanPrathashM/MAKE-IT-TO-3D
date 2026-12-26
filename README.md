@@ -129,6 +129,15 @@ python -m http.server 8000
 - Reference photos are used solely to infer architectural layout, heights, materials, and proportions — **no real human faces or personal portraits** are placed in the generated 3D world.
 - This repository is an open, living example that will continue to be refined and improved over time.
 
+
+## Automatic Place-to-3D Prototype
+
+The repository now also has an experimental, reusable location-driven pipeline that is separate from the CIT-specific showcase. Give it a place name, collect public OpenStreetMap footprints/roads and source metadata, add your own reference files, and optionally generate a Blender .blend plus .glb blockout.
+
+See [Automatic Place-to-3D MVP](docs/AUTO_PLACE_TO_3D_MVP.md) for setup and usage, and [Product Vision](docs/PRODUCT_VISION.md) for the intended AI-assisted product journey and future stages.
+
+**Prototype limitation:** the first version generates a map-based blockout. It does not yet use an AI vision model to reconstruct exact facades, roofs, or interiors.
+
 ## License
 
 Released under the [MIT License](LICENSE).
