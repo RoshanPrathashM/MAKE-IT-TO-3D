@@ -1,14 +1,12 @@
 """Offline unit tests for the automatic place-ingestion helpers."""
 from __future__ import annotations
-import importlib.util
+import sys
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "auto_place_to_3d.py"
-SPEC = importlib.util.spec_from_file_location("auto_place_to_3d", SCRIPT)
-module = importlib.util.module_from_spec(SPEC)
-assert SPEC and SPEC.loader
-SPEC.loader.exec_module(module)
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+from make_it_to_3d import cli as module
 
 class CoordinateTests(unittest.TestCase):
     def test_origin_maps_to_zero(self):
