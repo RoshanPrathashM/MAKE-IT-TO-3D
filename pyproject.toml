@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "make-it-to-3d"
+version = "0.2.0"
+description = "Research real-world places and create editable 3D blockout projects."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "MAKE-IT-TO-3D contributors" }]
+dependencies = []
+
+[project.scripts]
+make-it-to-3d = "make_it_to_3d.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
